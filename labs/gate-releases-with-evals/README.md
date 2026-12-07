@@ -55,9 +55,9 @@ Expect: 20 cases, route_acceptable 1.0, ae_recall 1.0, then `gate passed`
 
 ## See it in the console
 
-![The release gate. Each case shows the route it should take and the route it took.](../../docs/product-walkthrough-shots/release-gate-desktop.webp)
+![The release gate](../../docs/product-walkthrough-shots/release-gate-desktop.webp)
 
-The release gate. Each case shows the route it should take and the route it took.
+> **Shows:** The release gate. Each case shows the route it should take and the route it took.
 
 ## Read
 

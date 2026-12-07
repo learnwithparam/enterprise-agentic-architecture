@@ -52,9 +52,9 @@ Expect: 7 passed
 
 ## See it in the console
 
-![The agents screen. Each agent shows its model, its calls and its cost.](../../docs/product-walkthrough-shots/agents-desktop.webp)
+![The agents screen](../../docs/product-walkthrough-shots/agents-desktop.webp)
 
-The agents screen. Each agent shows its model, its calls and its cost.
+> **Shows:** The agents screen. Each agent shows its model, its calls and its cost.
 
 ## Read
 

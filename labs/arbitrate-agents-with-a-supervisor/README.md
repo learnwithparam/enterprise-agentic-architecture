@@ -47,9 +47,9 @@ Expect: 4 passed
 
 ## See it in the console
 
-![HCP 360. A planned campaign email is held because the doctor hit the contact cap.](../../docs/product-walkthrough-shots/hcp-360-desktop.webp)
+![HCP 360](../../docs/product-walkthrough-shots/hcp-360-desktop.webp)
 
-HCP 360. A planned campaign email is held because the doctor hit the contact cap.
+> **Shows:** HCP 360. A planned campaign email is held because the doctor hit the contact cap.
 
 ## Read
 

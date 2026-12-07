@@ -49,9 +49,9 @@ Expect: `4 passed`
 
 ## See it in the console
 
-![Withdraw a content block. From that moment it is never a candidate again.](../../docs/product-walkthrough-shots/withdraw-content-desktop.webp)
+![Withdraw a content block](../../docs/product-walkthrough-shots/withdraw-content-desktop.webp)
 
-Withdraw a content block. From that moment it is never a candidate again.
+> **Shows:** Withdraw a content block. From that moment it is never a candidate again.
 
 ## Read
 
