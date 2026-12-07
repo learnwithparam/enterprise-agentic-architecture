@@ -52,9 +52,9 @@ Expect: 5 passed
 
 ## See it in the console
 
-![A draft that waits for a reviewer. This is where a reply lands after a failed redraft.](../../docs/product-walkthrough-shots/case-review-desktop.webp)
+![A draft that waits for a reviewer](../../docs/product-walkthrough-shots/case-review-desktop.webp)
 
-A draft that waits for a reviewer. This is where a reply lands after a failed redraft.
+> **Shows:** A draft that waits for a reviewer. This is where a reply lands after a failed redraft.
 
 ## Read
 

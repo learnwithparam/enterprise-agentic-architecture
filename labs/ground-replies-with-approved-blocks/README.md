@@ -51,9 +51,9 @@ Expect: 4 passed
 
 ## See it in the console
 
-![A reply sent without a human. Each sentence shows the block it came from.](../../docs/product-walkthrough-shots/case-sent-desktop.webp)
+![A reply sent without a human](../../docs/product-walkthrough-shots/case-sent-desktop.webp)
 
-A reply sent without a human. Each sentence shows the block it came from.
+> **Shows:** A reply sent without a human. Each sentence shows the block it came from.
 
 ## Read
 

@@ -53,9 +53,9 @@ Expect: 5 passed
 
 ## See it in the console
 
-![The routing table screen. Compliance reads the same rows the code walks.](../../docs/product-walkthrough-shots/routing-table-desktop.webp)
+![The routing table screen](../../docs/product-walkthrough-shots/routing-table-desktop.webp)
 
-The routing table screen. Compliance reads the same rows the code walks.
+> **Shows:** The routing table screen. Compliance reads the same rows the code walks.
 
 ## Read
 

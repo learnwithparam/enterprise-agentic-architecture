@@ -48,9 +48,9 @@ Expect: `4 passed`
 
 ## See it in the console
 
-![Approval blocked at send. The reply changed after it was signed.](../../docs/product-walkthrough-shots/approve-blocked-desktop.webp)
+![Approval blocked at send](../../docs/product-walkthrough-shots/approve-blocked-desktop.webp)
 
-Approval blocked at send. The reply changed after it was signed.
+> **Shows:** Approval blocked at send. The reply changed after it was signed.
 
 ## Read
 

@@ -123,9 +123,45 @@ function paragraphProblems(paragraph) {
   return problems;
 }
 
+const IMAGE = /^!\[[^\]]*\]\([^)]+\)\s*$/;
+const CAPTION = /^> \*\*Shows:\*\* .+/;
+const LONGEST_CAPTION_SENTENCE = 20;
+
+// Layout a learner can follow: one page title, no skipped heading level, and a quoted caption
+// under every picture so a caption never reads as part of the text.
+export function layoutProblems(text) {
+  const lines = text.replace(/```[\s\S]*?```/g, (block) => block.replace(/[^\n]/g, "")).split("\n");
+  const problems = [];
+  let previous = 0;
+  let titles = 0;
+  lines.forEach((line, i) => {
+    const heading = /^(#{1,6}) \S/.exec(line);
+    if (heading) {
+      const level = heading[1].length;
+      if (level === 1) titles += 1;
+      if (previous && level > previous + 1) problems.push(`heading "${line.slice(0, 50)}" skips a level; go one level at a time`);
+      previous = level;
+    }
+    if (IMAGE.test(line)) {
+      const next = lines.slice(i + 1).find((each) => each.trim() !== "");
+      if (!next || !CAPTION.test(next)) {
+        problems.push(`picture "${line.slice(0, 60)}" has no caption; add the line "> **Shows:** what the picture shows."`);
+      } else {
+        for (const sentence of sentencesOf(next.replace(/^> \*\*Shows:\*\* /, ""))) {
+          if (sentence.split(/\s+/).length > LONGEST_CAPTION_SENTENCE || (sentence.match(/,/g) ?? []).length >= 3) {
+            problems.push(`caption sentence is too long or has too many commas: "${sentence.slice(0, 60)}"`);
+          }
+        }
+      }
+    }
+  });
+  if (titles > 1) problems.push(`${titles} page titles; a page has one # title`);
+  return problems;
+}
+
 // The problems in one page's text, as plain messages.
 export function pageProblems(text) {
-  return [...w1Grade(text), ...paragraphsOf(text).flatMap(paragraphProblems)];
+  return [...w1Grade(text), ...layoutProblems(text), ...paragraphsOf(text).flatMap(paragraphProblems)];
 }
 
 export function run(root) {

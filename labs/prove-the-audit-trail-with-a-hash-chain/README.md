@@ -53,9 +53,9 @@ Expect: 5 passed
 
 ## See it in the console
 
-![Tamper with the ledger. The chain breaks at the edited entry.](../../docs/product-walkthrough-shots/ledger-tamper-desktop.webp)
+![Tamper with the ledger](../../docs/product-walkthrough-shots/ledger-tamper-desktop.webp)
 
-Tamper with the ledger. The chain breaks at the edited entry.
+> **Shows:** Tamper with the ledger. The chain breaks at the edited entry.
 
 ## Read
 

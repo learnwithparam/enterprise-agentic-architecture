@@ -54,9 +54,9 @@ Expect: `2 passed`
 
 ## See it in the console
 
-![The review bench. Drafts wait here for a medical reviewer in the same country.](../../docs/product-walkthrough-shots/review-bench-desktop.webp)
+![The review bench](../../docs/product-walkthrough-shots/review-bench-desktop.webp)
 
-The review bench. Drafts wait here for a medical reviewer in the same country.
+> **Shows:** The review bench. Drafts wait here for a medical reviewer in the same country.
 
 ## Read
 

@@ -48,9 +48,9 @@ Expect: `3 passed`
 
 ## See it in the console
 
-![Automatic replies per country. The guardian can turn a country off, only a person turns it on.](../../docs/product-walkthrough-shots/kill-switch-desktop.webp)
+![Automatic replies per country](../../docs/product-walkthrough-shots/kill-switch-desktop.webp)
 
-Automatic replies per country. The guardian can turn a country off, only a person turns it on.
+> **Shows:** Automatic replies per country. The guardian can turn a country off, only a person turns it on.
 
 ## Read
 

@@ -45,9 +45,9 @@ Expect: `4 passed`
 
 ## See it in the console
 
-![A field rep cannot read case detail. The commercial view hides the medical case.](../../docs/product-walkthrough-shots/field-rep-denied-desktop.webp)
+![A field rep cannot read case detail](../../docs/product-walkthrough-shots/field-rep-denied-desktop.webp)
 
-A field rep cannot read case detail. The commercial view hides the medical case.
+> **Shows:** A field rep cannot read case detail. The commercial view hides the medical case.
 
 ## Read
 

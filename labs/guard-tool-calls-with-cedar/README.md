@@ -55,9 +55,9 @@ Expect: 3 passed
 
 ## See it in the console
 
-![Agent calls and guards. Every tool call shows Allowed and the Cedar policy that allowed it.](../../docs/product-walkthrough-shots/case-guards-desktop.webp)
+![Agent calls and guards](../../docs/product-walkthrough-shots/case-guards-desktop.webp)
 
-Agent calls and guards. Every tool call shows Allowed and the Cedar policy that allowed it.
+> **Shows:** Agent calls and guards. Every tool call shows Allowed and the Cedar policy that allowed it.
 
 ## Read
 

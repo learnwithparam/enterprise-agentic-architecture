@@ -50,9 +50,9 @@ Expect: `3 passed`
 
 ## See it in the console
 
-![An adverse event case. Pharmacovigilance owns it and the AI writes no reply.](../../docs/product-walkthrough-shots/case-adverse-event-desktop.webp)
+![An adverse event case](../../docs/product-walkthrough-shots/case-adverse-event-desktop.webp)
 
-An adverse event case. Pharmacovigilance owns it and the AI writes no reply.
+> **Shows:** An adverse event case. Pharmacovigilance owns it and the AI writes no reply.
 
 ## Read
 
