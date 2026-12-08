@@ -1,6 +1,8 @@
 # Bind the signature to the reply
 
-**The job:** a reviewer at Quillon approves a reply to a German doctor. Between the click and the send, the
+## 1. Hook & Goal
+
+**The problem:** a reviewer at Quillon approves a reply to a German doctor. Between the click and the send, the
 text must not change, and the content it uses must not be pulled.
 
 **Before:** the signature said only "this person approved". The send checked the sentences again, but nothing
@@ -12,16 +14,12 @@ the country, the release and the draft version. The ledger key signs the digest.
 again and stops if anything moved. A withdrawal closes every draft that uses the block at once, so nobody can
 sign it.
 
-## What you will learn
+**Your goal:** By the end of this lab you can do the following.
 
 - Explain what a signature binds a reviewer to.
 - Prove that a reply changed after signing is never sent.
 
-## Prerequisites
-
-Docker, [uv](https://docs.astral.sh/uv/) and `make up`. No API key.
-
-## How it works
+## 2. Picture & Mental Model
 
 ```mermaid
 sequenceDiagram
@@ -37,7 +35,24 @@ sequenceDiagram
     S-->>R: Blocked if it differs, sent if it matches
 ```
 
-## Run it
+> **Shows:** the path one request takes in this lab, from the first check to the result.
+
+![Approval blocked at send](../../docs/product-walkthrough-shots/approve-blocked-desktop.webp)
+
+> **Shows:** Approval blocked at send. The reply changed after it was signed.
+
+| Check | What the test proves |
+|---|---|
+| 1 | An approval keeps the digest, the release and the draft version from the moment of signing. |
+| 2 | A reply changed after signing is never sent. |
+| 3 | A signature that the key does not recognise is refused. |
+| 4 | A withdrawal closes the draft before a reviewer can sign it. |
+
+## 3. Hands-On Steps
+
+Before you start: Docker, [uv](https://docs.astral.sh/uv/) and `make up`. No API key.
+
+### Step 1: Run the lab
 
 ```bash
 make up
@@ -46,59 +61,46 @@ make lab N=bind-the-signature-to-the-reply
 
 Expect: `4 passed`
 
-## See it in the console
+**Fix if stuck:** check what the lab needs. Docker, [uv](https://docs.astral.sh/uv/) and `make up`. No API key.
 
-![Approval blocked at send](../../docs/product-walkthrough-shots/approve-blocked-desktop.webp)
+### Step 2: Break it and watch the test fail
 
-> **Shows:** Approval blocked at send. The reply changed after it was signed.
+In `src/hcpagents/case_send.py`, change `unsigned = approval.problems(doc)` to `unsigned = []`. The second
+test fails: the changed reply goes out. Put it back.
 
-## Read
+**Expect:** The second test fails: the changed reply goes out.
+
+**Fix if stuck:** put the code back as it was, then run `make lab N=bind-the-signature-to-the-reply` again. It must pass.
+
+## 4. Code Pointer
 
 - `src/hcpagents/approval.py`: the digest, `bind` and `problems`.
 - `src/hcpagents/case_review.py`: `approve` and the withdrawal steps.
 - `src/hcpagents/case_send.py`: the check before the send, and the draft sources note.
 
-## What the test proves
-
-- An approval keeps the digest, the release and the draft version from the moment of signing.
-- A reply changed after signing is never sent.
-- A signature that the key does not recognise is refused.
-- A withdrawal closes the draft before a reviewer can sign it.
-
-## Break it, watch the test fail
-
-In `src/hcpagents/case_send.py`, change `unsigned = approval.problems(doc)` to `unsigned = []`. The second
-test fails: the changed reply goes out. Put it back.
-
-## What production adds
-
 A time stamp from an outside authority, and a long-term store for the signed records. The key here is the
 ledger key, one for the whole system.
 
-## Check yourself
+## 5. Self-Check
 
-<details>
-<summary>A reply is edited after the reviewer signed it. Is it sent?</summary>
+**Question:** A reply is edited after the reviewer signed it. Is it sent?
 
-No. The signature covers the exact text, so the changed reply is refused.
+**Answer:** No. The signature covers the exact text, so the changed reply is refused.
 
-</details>
+**Question:** A block is withdrawn before the reviewer signs. What happens to the draft?
 
-<details>
-<summary>A block is withdrawn before the reviewer signs. What happens to the draft?</summary>
+**Answer:** It is closed, so it cannot be signed.
 
-It is closed, so it cannot be signed.
-
-</details>
-
-## Try next
+### Try next
 
 Pick a learner issue. Write the test that fails first, then fix it.
 
 - [#24 Keep a version history for content blocks](https://github.com/learnwithparam/enterprise-agentic-architecture/issues/24)
 - [Every open learner issue](https://github.com/learnwithparam/enterprise-agentic-architecture/issues?q=is%3Aopen+label%3Aassignment)
 
-## New words
+### New words
 
 - **digest**: A short fingerprint of some data. Change one letter and it changes.
 - **e-signature**: A person's own sign-in, kept with what it meant and when it happened.
+
+**Next:** [All the labs](../README.md)

@@ -1,6 +1,8 @@
 # Arbitrate agents with a supervisor
 
-**The job:** marketing plans an email, a rep plans a visit and the inquiry agent has a reply ready. All three are for the same doctor in the same week. Someone has to decide which goes, and Compliance has to read why.
+## 1. Hook & Goal
+
+**The problem:** marketing plans an email, a rep plans a visit and the inquiry agent has a reply ready. All three are for the same doctor in the same week. Someone has to decide which goes, and Compliance has to read why.
 
 **Before:** each team sends on its own schedule, or one agent asks another in free text and nobody can
 replay the conversation.
@@ -9,16 +11,12 @@ replay the conversation.
 rule: a touch that answers the doctor's own need beats a promotional one, then the earlier date wins. The
 loser is held, not deleted, and keeps the id of the proposal it yielded to. No model is asked.
 
-## What you will learn
+**Your goal:** By the end of this lab you can do the following.
 
 - Explain how plain rules settle two touches to one doctor.
 - Prove that the result does not depend on arrival order.
 
-## Prerequisites
-
-[uv](https://docs.astral.sh/uv/) only. No Floci or API key is needed.
-
-## How it works
+## 2. Picture & Mental Model
 
 ```mermaid
 flowchart LR
@@ -29,15 +27,49 @@ flowchart LR
     B --> F[Far apart touches pass untouched]
 ```
 
-## Steps
+> **Shows:** the path one request takes in this lab, from the first check to the result.
 
-1. Go through the plans from the best to the worst.
-2. Find a better plan that clashes and has not lost itself.
-3. If there is one, this plan gives way to it.
+![HCP 360](../../docs/product-walkthrough-shots/hcp-360-desktop.webp)
 
-These are the `# Step` comments in `arbitrate`.
+> **Shows:** HCP 360. A planned campaign email is held because the doctor hit the contact cap.
 
-## Run it
+| Check | What the test proves |
+|---|---|
+| 1 | A reply to the doctor beats a campaign, whichever was planned first. |
+| 2 | Between equals the earlier date wins, and far-apart touches do not conflict at all. |
+| 3 | The result does not depend on the order proposals arrive in. |
+
+## 3. Hands-On Steps
+
+Before you start: [uv](https://docs.astral.sh/uv/) only. No Floci or API key is needed.
+
+The first 3 steps are the `# Step` comments in `arbitrate`. Read each one in the code, then run the lab.
+
+### Step 1: Go through the plans from the best to the worst.
+
+Open `src/hcpagents/supervisor.py` and find `def arbitrate`. The comment `# Step 1: Go through the plans from the best to the worst.` is inside it.
+
+**Expect:** you find the comment `# Step 1: Go through the plans from the best to the worst.` in `arbitrate`.
+
+**Fix if stuck:** search `src/hcpagents/supervisor.py` for `# Step 1`.
+
+### Step 2: Find a better plan that clashes and has not lost itself.
+
+Open `src/hcpagents/supervisor.py` and find `def arbitrate`. The comment `# Step 2: Find a better plan that clashes and has not lost itself.` is inside it.
+
+**Expect:** you find the comment `# Step 2: Find a better plan that clashes and has not lost itself.` in `arbitrate`.
+
+**Fix if stuck:** search `src/hcpagents/supervisor.py` for `# Step 2`.
+
+### Step 3: If there is one, this plan gives way to it.
+
+Open `src/hcpagents/supervisor.py` and find `def arbitrate`. The comment `# Step 3: If there is one, this plan gives way to it.` is inside it.
+
+**Expect:** you find the comment `# Step 3: If there is one, this plan gives way to it.` in `arbitrate`.
+
+**Fix if stuck:** search `src/hcpagents/supervisor.py` for `# Step 3`.
+
+### Step 4: Run the lab
 
 ```bash
 make lab N=arbitrate-agents-with-a-supervisor
@@ -45,59 +77,47 @@ make lab N=arbitrate-agents-with-a-supervisor
 
 Expect: 4 passed
 
-## See it in the console
+**Fix if stuck:** check what the lab needs. [uv](https://docs.astral.sh/uv/) only. No Floci or API key is needed.
 
-![HCP 360](../../docs/product-walkthrough-shots/hcp-360-desktop.webp)
-
-> **Shows:** HCP 360. A planned campaign email is held because the doctor hit the contact cap.
-
-## Read
-
-- `src/hcpagents/supervisor.py`: `arbitrate`.
-- `docs/adr/0023-the-coordinator-holds-and-the-supervisor-settles.md` and `docs/adr/0032-agents-talk-through-state-and-events-not-to-each-other.md`.
-
-## What the test proves
-
-- A reply to the doctor beats a campaign, whichever was planned first.
-- Between equals the earlier date wins, and far-apart touches do not conflict at all.
-- The result does not depend on the order proposals arrive in.
-
-## Break it, watch the test fail
+### Step 5: Break it and watch the test fail
 
 In `src/hcpagents/supervisor.py`, change `bool(p.get("promotional"))` to `False` in `_rank`. The first
 test fails: a campaign planned earlier would now silence a doctor's own question. Put it back.
 
-## What production adds
+**Expect:** The first test fails: a campaign planned earlier would now silence a doctor's own question.
+
+**Fix if stuck:** put the code back as it was, then run `make lab N=arbitrate-agents-with-a-supervisor` again. It must pass.
+
+## 4. Code Pointer
+
+- `src/hcpagents/supervisor.py`: `arbitrate`.
+- `docs/adr/0023-the-coordinator-holds-and-the-supervisor-settles.md` and `docs/adr/0032-agents-talk-through-state-and-events-not-to-each-other.md`.
 
 The outreach coordinator feeds the supervisor from the HCP 360 record. An open medical case blocks
 promotion outright, and every held touch carries its rule and source interactions on the ledger.
 
-## Check yourself
+## 5. Self-Check
 
-<details>
-<summary>A reply to the doctor and a campaign email clash. Which one wins?</summary>
+**Question:** A reply to the doctor and a campaign email clash. Which one wins?
 
-The reply. It beats a campaign, whichever was planned first.
+**Answer:** The reply. It beats a campaign, whichever was planned first.
 
-</details>
+**Question:** Why is this a rule and not a model choice?
 
-<details>
-<summary>Why is this a rule and not a model choice?</summary>
+**Answer:** Compliance can read a rule and a test can walk it. A model may decide differently next time.
 
-Compliance can read a rule and a test can walk it. A model may decide differently next time.
-
-</details>
-
-## Try next
+### Try next
 
 Pick a learner issue. Write the test that fails first, then fix it.
 
 - [#23 Prove duplicate touches are held across teams](https://github.com/learnwithparam/enterprise-agentic-architecture/issues/23)
 - [Every open learner issue](https://github.com/learnwithparam/enterprise-agentic-architecture/issues?q=is%3Aopen+label%3Aassignment)
 
-## New words
+### New words
 
 - **supervisor**: The code that picks which of two clashing proposals goes first.
 - **proposal**: A planned touch to a doctor, saved as a row.
 - **promotional**: A touch that sells, not one that answers a doctor's own question.
 - **held**: Put on hold, not deleted.
+
+**Next:** [Keep a case alive with temporal](../keep-a-case-alive-with-temporal/)

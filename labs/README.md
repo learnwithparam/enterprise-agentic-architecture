@@ -15,15 +15,14 @@ flowchart LR
   E --> F[Fix a learner issue]
 ```
 
-Every lab page has the same parts:
+Every lab page has the same five parts:
 
-- **What you will learn:** the skills you leave with.
-- **How it works:** one diagram of the flow.
-- **See it in the console:** the screen the property shows up on. The Screen column names it. A lab marked
-  Terminal only shows its result in the test output.
-- **Break it, watch the test fail:** one change that turns the test red.
-- **Check yourself:** questions with folded answers.
-- **Try next:** open learner issues that grow the same property.
+1. **Hook & Goal:** the problem, what the lab did before and after, and what you can do at the end.
+2. **Picture & Mental Model:** one diagram, the console shot the Screen column names, and a table of what
+   the test proves. A lab marked Terminal only shows its result in the test output.
+3. **Hands-On Steps:** the `# Step` comments in the code, then run the lab, then break it and watch the test fail.
+4. **Code Pointer:** the files to read.
+5. **Self-Check:** questions with answers, learner issues to try next, new words, and the next lab.
 
 ```bash
 make up                # Floci, for the labs that touch AWS

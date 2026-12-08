@@ -1,6 +1,8 @@
 # Watch with the sentinel and the steward
 
-**The job:** a field rep writes "patient developed a rash" in a CRM note. Nobody asked a question, but a
+## 1. Hook & Goal
+
+**The problem:** a field rep writes "patient developed a rash" in a CRM note. Nobody asked a question, but a
 legal reporting clock has started. And when Legal withdraws a content block, every draft that quoted it
 must stop being sendable.
 
@@ -9,16 +11,12 @@ must stop being sendable.
 **After:** a sentinel reads every channel on its own and raises a safety signal once per event. A steward
 watches content and invalidates drafts the moment a block is withdrawn (ADR 0018 and 0024).
 
-## What you will learn
+**Your goal:** By the end of this lab you can do the following.
 
 - Trace a safety signal that arrives with nobody asking.
 - Prove that a withdrawn block blocks the drafts that quoted it.
 
-## Prerequisites
-
-Docker, [uv](https://docs.astral.sh/uv/) and `make up` (Postgres, Floci and Temporal). No API key.
-
-## How it works
+## 2. Picture & Mental Model
 
 ```mermaid
 flowchart LR
@@ -29,17 +27,65 @@ flowchart LR
     T -->|draft_invalidated| D[Drafts that quoted it]
 ```
 
-## Steps
+> **Shows:** the path one request takes in this lab, from the first check to the result.
 
-1. Read the note and run the safety screen.
-2. A note with no hit is left alone.
-3. Hand the signal to pharmacovigilance.
-4. Freeze contact with that doctor.
-5. Write the signal to the ledger.
+![An adverse event case](../../docs/product-walkthrough-shots/case-adverse-event-desktop.webp)
 
-These are the `# Step` comments in `_perceive`.
+> **Shows:** An adverse event case. Pharmacovigilance owns it and the AI writes no reply.
 
-## Run it
+| Check | What the test proves |
+|---|---|
+| 1 | A rash in a rep's note reaches pharmacovigilance, and nobody called anything. |
+| 2 | Reading the same event twice raises one signal. |
+| 3 | Withdrawing a block makes the steward invalidate the draft that quoted it, so approval is blocked. |
+
+## 3. Hands-On Steps
+
+Before you start: Docker, [uv](https://docs.astral.sh/uv/) and `make up` (Postgres, Floci and Temporal). No API key.
+
+The first 5 steps are the `# Step` comments in `_perceive`. Read each one in the code, then run the lab.
+
+### Step 1: Read the note and run the safety screen.
+
+Open `src/hcpagents/sentinel.py` and find `def _perceive`. The comment `# Step 1: Read the note and run the safety screen.` is inside it.
+
+**Expect:** you find the comment `# Step 1: Read the note and run the safety screen.` in `_perceive`.
+
+**Fix if stuck:** search `src/hcpagents/sentinel.py` for `# Step 1`.
+
+### Step 2: A note with no hit is left alone.
+
+Open `src/hcpagents/sentinel.py` and find `def _perceive`. The comment `# Step 2: A note with no hit is left alone.` is inside it.
+
+**Expect:** you find the comment `# Step 2: A note with no hit is left alone.` in `_perceive`.
+
+**Fix if stuck:** search `src/hcpagents/sentinel.py` for `# Step 2`.
+
+### Step 3: Hand the signal to pharmacovigilance.
+
+Open `src/hcpagents/sentinel.py` and find `def _perceive`. The comment `# Step 3: Hand the signal to pharmacovigilance.` is inside it.
+
+**Expect:** you find the comment `# Step 3: Hand the signal to pharmacovigilance.` in `_perceive`.
+
+**Fix if stuck:** search `src/hcpagents/sentinel.py` for `# Step 3`.
+
+### Step 4: Freeze contact with that doctor.
+
+Open `src/hcpagents/sentinel.py` and find `def _perceive`. The comment `# Step 4: Freeze contact with that doctor.` is inside it.
+
+**Expect:** you find the comment `# Step 4: Freeze contact with that doctor.` in `_perceive`.
+
+**Fix if stuck:** search `src/hcpagents/sentinel.py` for `# Step 4`.
+
+### Step 5: Write the signal to the ledger.
+
+Open `src/hcpagents/sentinel.py` and find `def _perceive`. The comment `# Step 5: Write the signal to the ledger.` is inside it.
+
+**Expect:** you find the comment `# Step 5: Write the signal to the ledger.` in `_perceive`.
+
+**Fix if stuck:** search `src/hcpagents/sentinel.py` for `# Step 5`.
+
+### Step 6: Run the lab
 
 ```bash
 make up
@@ -48,59 +94,47 @@ make lab N=watch-with-the-sentinel-and-steward
 
 Expect: `3 passed`
 
-## See it in the console
+**Fix if stuck:** check what the lab needs. Docker, [uv](https://docs.astral.sh/uv/) and `make up` (Postgres, Floci and Temporal). No API key.
 
-![An adverse event case](../../docs/product-walkthrough-shots/case-adverse-event-desktop.webp)
+### Step 7: Break it and watch the test fail
 
-> **Shows:** An adverse event case. Pharmacovigilance owns it and the AI writes no reply.
+In `src/hcpagents/sentinel.py`, change `hits = rules.safety_screen(row["body"]) if row else []` to
+`hits = []`. The first test fails: the rash note is read and nothing reaches pharmacovigilance. Put it back.
 
-## Read
+**Expect:** The first test fails: the rash note is read and nothing reaches pharmacovigilance.
+
+**Fix if stuck:** put the code back as it was, then run `make lab N=watch-with-the-sentinel-and-steward` again. It must pass.
+
+## 4. Code Pointer
 
 - `src/hcpagents/sentinel.py` and `src/hcpagents/events.py`.
 - `src/hcpagents/workflows.py`: `ContentStewardWorkflow`.
 - `docs/adr/0018-a-steward-watches-content-and-a-cache-only-ever-forgets.md` and `docs/adr/0024-the-sentinel-reads-every-channel.md`.
 
-## What the test proves
-
-- A rash in a rep's note reaches pharmacovigilance, and nobody called anything.
-- Reading the same event twice raises one signal.
-- Withdrawing a block makes the steward invalidate the draft that quoted it, so approval is blocked.
-
-## Break it, watch the test fail
-
-In `src/hcpagents/sentinel.py`, change `hits = rules.safety_screen(row["body"]) if row else []` to
-`hits = []`. The first test fails: the rash note is read and nothing reaches pharmacovigilance. Put it back.
-
-## What production adds
-
 Per tenant queues, a dead letter queue for events that keep failing, and an alarm on the dead letters.
 
-## Check yourself
+## 5. Self-Check
 
-<details>
-<summary>A rep's note mentions a rash. Who acts first?</summary>
+**Question:** A rep's note mentions a rash. Who acts first?
 
-The sentinel. It sends the note to pharmacovigilance without anyone calling it.
+**Answer:** The sentinel. It sends the note to pharmacovigilance without anyone calling it.
 
-</details>
+**Question:** The same event is read twice. How many signals are raised?
 
-<details>
-<summary>The same event is read twice. How many signals are raised?</summary>
+**Answer:** One.
 
-One.
-
-</details>
-
-## Try next
+### Try next
 
 Pick a learner issue. Write the test that fails first, then fix it.
 
 - [#17 Prove the EU AI Act classification](https://github.com/learnwithparam/enterprise-agentic-architecture/issues/17)
 - [Every open learner issue](https://github.com/learnwithparam/enterprise-agentic-architecture/issues?q=is%3Aopen+label%3Aassignment)
 
-## New words
+### New words
 
 - **sentinel**: A watcher that reads every channel for safety signals.
 - **steward**: A watcher that keeps drafts in step with content changes.
 - **idempotent**: Safe to repeat, so the same event gives one result.
 - **dead letter queue**: A holding place for events that keep failing.
+
+**Next:** [Delegate with a narrow brief](../delegate-with-a-narrow-brief/)
