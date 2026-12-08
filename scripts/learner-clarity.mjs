@@ -2,6 +2,7 @@
 // Teach holds the source: workshop copies of this file and plain-english.mjs must match byte for byte
 // (scripts/check-learner-copies.mjs). Scope and skipped folders are in inScope; meaning is left to a reader.
 
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -159,18 +160,184 @@ export function layoutProblems(text) {
   return problems;
 }
 
+// A workshop lesson page under docs/learner has five parts, in this order. The headings carry the
+// number so a learner can say "part 3" and mean the same thing as the author.
+export const PARTS = ["1. Hook & Goal", "2. Picture & Mental Model", "3. Hands-On Steps", "4. Code Pointer", "5. Self-Check"];
+export const HOOK_HEADING = `## ${PARTS[0]}`;
+
+function sectionsOf(text) {
+  const out = {};
+  let current = null;
+  let fenced = false;
+  for (const line of text.split("\n")) {
+    if (line.startsWith("```")) fenced = !fenced;
+    const heading = !fenced && /^## (.+)$/.exec(line);
+    if (heading) {
+      current = heading[1].trim();
+      out[current] = [];
+    } else if (current) out[current].push(line);
+  }
+  return out;
+}
+
+export function shapeProblems(text) {
+  const sections = sectionsOf(text);
+  const found = Object.keys(sections);
+  const problems = [];
+  if (found.join("|") !== PARTS.join("|")) {
+    problems.push(`the ## headings are "${found.join('", "')}"; a lesson page has exactly "${PARTS.join('", "')}", in that order`);
+    return problems;
+  }
+  const body = (part) => sections[part].join("\n");
+  const hook = body(PARTS[0]);
+  if (!/\*\*The problem:\*\*/.test(hook)) problems.push('part 1 needs a line that starts "**The problem:**" with the real fault a learner hits without this step');
+  if (!/\*\*Your goal:\*\*/.test(hook)) problems.push('part 1 needs a line that starts "**Your goal:**" with what the learner finishes with');
+  const picture = body(PARTS[1]);
+  if (!/^!\[[^\]]*\]\([^)]+\)/m.test(picture) && !/```mermaid/.test(picture)) problems.push("part 2 needs one picture or diagram, with its caption under it");
+  if (!/^\|.*\|\s*$/m.test(picture) || !/^\|[\s:|-]+\|\s*$/m.test(picture)) problems.push("part 2 needs a table that says what each piece shows and why a learner checks it");
+  const steps = body(PARTS[2]).split(/^### /m).slice(1);
+  if (steps.length === 0) problems.push('part 3 needs at least one "### Step N: ..." heading');
+  for (const step of steps) {
+    const title = step.split("\n")[0].trim();
+    if (!/^Step \d+: \S/.test(title)) problems.push(`step heading "### ${title.slice(0, 40)}" must read "### Step N: what you do"`);
+    if (!/\*\*Expect:\*\*/.test(step) && !/^Expect:/m.test(step)) problems.push(`step "${title.slice(0, 40)}" has no Expect line`);
+    if (!/\*\*Fix if stuck:\*\*/.test(step)) problems.push(`step "${title.slice(0, 40)}" has no "**Fix if stuck:**" line`);
+  }
+  if (!/`[^`]+`/.test(body(PARTS[3]))) problems.push("part 4 names the one or two files where this lives, in backticks");
+  const check = body(PARTS[4]);
+  if (!/\*\*Question:\*\*/.test(check)) problems.push('part 5 needs a "**Question:**" line');
+  if (!/\*\*Answer:\*\*/.test(check)) problems.push('part 5 needs an "**Answer:**" line right under the question');
+  return problems;
+}
+
 // The problems in one page's text, as plain messages.
 export function pageProblems(text) {
   return [...w1Grade(text), ...layoutProblems(text), ...paragraphsOf(text).flatMap(paragraphProblems)];
 }
 
+// ---- The easy-English ledger -------------------------------------------------------------------------
+// The judge (easy-english-judge.mjs) is paid, so the gate cannot call it. Instead the judge writes every
+// sentence it called easy into a ledger, and the gate fails any sentence that is not in it. An edited
+// sentence has a new hash, so it must be judged again before the gate passes. The gate stays offline.
+
+export const LEDGER_FILE = ".easy-english.json";
+const LABELS = /^(Fix if stuck|The problem|Your goal|Question|Answer|Next|Results|Expect|Shows|Why)\s*:\s*/;
+const SKIP_LINE = /^(#|\||<|!\[|Course:|Pinned to:|Layout:|Step through |[\w./-]+\.\w+$)/;
+// A file note in the Code Pointer: a path, a dash, then what it does.
+const FILE_NOTE = /^([`]?[\w@.-]+(\/[\w@.[\]-]+)+[`]?|[`][\w./-]+\.\w+[`]|[\w-]+\.\w{1,4})\s+[-–:]\s+(.+)$/;
+
+export function sentenceHash(sentence) {
+  return createHash("sha1").update(sentence.replace(/\s+/g, " ").trim()).digest("hex").slice(0, 12);
+}
+
+function cleanLine(line) {
+  return line.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "");
+}
+
+// The words a page defines for its reader: bold terms that start a line, and the New words list.
+function definedTerms(markdown) {
+  const terms = new Set();
+  let inWords = false;
+  for (const raw of markdown.replace(/```[\s\S]*?```/g, "").split("\n")) {
+    const line = raw.trim();
+    const heading = /^#{1,6}\s+(.+)$/.exec(line);
+    if (heading) inWords = /new words|words used|glossary/i.test(heading[1]);
+    const bold = /^(?:[-*]\s+)?\*\*([^*]{2,40}?)\*\*[.:]?\s+\S/.exec(line);
+    if (bold && !LABELS.test(`${bold[1]}:`)) terms.add(bold[1].replace(/[.:]$/, "").toLowerCase());
+    else if (inWords) {
+      const word = /^[-*]\s+\**([^*:–-]{2,40}?)\**\s*[-–:.]\s+\S/.exec(line);
+      if (word) terms.add(word[1].trim().toLowerCase());
+    }
+  }
+  return [...terms];
+}
+
+// What a reader sees, one item per sentence: { sentence, kind, section }. kind is "prose", "caption" (a picture
+// caption) or "note" (a file note), and the last two may be a short plain phrase. Soft-wrapped lines are joined
+// into one paragraph first, so a sentence is never cut at a line end. Code blocks, headings, tables, images,
+// Expect lines and bare labels are not read. The words after a label ("Fix if stuck:") are.
+export function readableItems(markdown) {
+  const items = [];
+  const terms = definedTerms(markdown);
+  let title = "";
+  let section = "";
+  let paragraph = [];
+  const flush = (kind = "prose") => {
+    if (paragraph.length === 0) return;
+    const text = paragraph.join(" ").replace(/\s+/g, " ").trim();
+    paragraph = [];
+    for (const sentence of sentencesOf(text.replace(LABELS, ""))) {
+      if (/[A-Za-z]{2}/.test(sentence)) items.push({ sentence: sentence.trim(), kind, section });
+    }
+  };
+  for (const raw of markdown.replace(/```[\s\S]*?```/g, "").split("\n")) {
+    const line = raw.trim();
+    const heading = /^(#{1,6})\s+(.+)$/.exec(line);
+    if (heading) {
+      flush();
+      if (heading[1].length === 1) title = cleanLine(heading[2]);
+      else section = cleanLine(heading[2]);
+      continue;
+    }
+    if (!line || SKIP_LINE.test(line) || /^\**Expect:/.test(line)) {
+      flush();
+      continue;
+    }
+    const caption = /^>\s*\*\*Shows:\*\*\s*(.+)$/.exec(line);
+    if (caption) {
+      flush();
+      paragraph.push(cleanLine(caption[1]));
+      flush("caption");
+      continue;
+    }
+    const body = line.replace(/^>\s*/, "");
+    const isItem = LIST_ITEM.test(body);
+    const note = FILE_NOTE.exec(body.replace(LIST_ITEM, "").replace(/\*\*/g, ""));
+    if (isItem || note) flush();
+    if (note) {
+      paragraph.push(cleanLine(note[3]));
+      flush("note");
+      continue;
+    }
+    paragraph.push(cleanLine(body.replace(LIST_ITEM, "").replace(/^\*\*[^*]{2,40}?[.:]\*\*\s+/, "")));
+  }
+  flush();
+  return items.map((item) => ({ ...item, title, terms }));
+}
+
+export function readableSentences(markdown) {
+  return readableItems(markdown).map((item) => item.sentence);
+}
+
+export function readLedger(root) {
+  try {
+    return JSON.parse(readFileSync(join(root, LEDGER_FILE), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+// A page sentence with no easy entry in the ledger. A repo with no ledger yet is not held to this.
+export function ledgerProblems(text, ledger) {
+  if (!ledger) return [];
+  const easy = ledger.easy ?? {};
+  const missing = readableSentences(text).filter((sentence) => !easy[sentenceHash(sentence)]);
+  if (missing.length === 0) return [];
+  const shown = missing.slice(0, 3).map((sentence) => `"${sentence.slice(0, 60)}"`).join(", ");
+  return [`${missing.length} sentence(s) not judged easy yet, such as ${shown}; run: node scripts/easy-english-judge.mjs --write <this page>`];
+}
+
+// A repo moves to the five-part layout page by page. Once one lesson page has the first heading, every
+// lesson page must have all five, so a half-moved repo fails instead of passing quietly.
 export function run(root) {
   const failures = [];
-  for (const rel of learnerPages(root)) {
-    const text = readFileSync(join(root, rel), "utf8");
-    for (const problem of pageProblems(text)) {
-      failures.push(`${rel}: ${problem}`);
-    }
+  const ledger = readLedger(root);
+  const pages = learnerPages(root).map((rel) => ({ rel, text: readFileSync(join(root, rel), "utf8") }));
+  const lessons = pages.filter(({ rel }) => /^docs\/learner\/[^/]+\.md$/.test(rel));
+  const fiveParts = lessons.some(({ text }) => text.includes(HOOK_HEADING));
+  for (const { rel, text } of pages) {
+    const problems = [...pageProblems(text), ...ledgerProblems(text, ledger), ...(fiveParts && lessons.some((l) => l.rel === rel) ? shapeProblems(text) : [])];
+    for (const problem of problems) failures.push(`${rel}: ${problem}`);
   }
   return failures;
 }
