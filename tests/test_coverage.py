@@ -179,14 +179,14 @@ def test_lab_readme_shape():
     problems = []
     for lab in _labs():
         text = (lab / "README.md").read_text()
-        if not re.search(r"^## Prerequisites$", text, re.M):
-            problems.append(f"{lab.name}: no Prerequisites section")
+        if not re.search(r"^Before you start: ", text, re.M):
+            problems.append(f"{lab.name}: no Before you start line")
         if "```mermaid" not in text:
             problems.append(f"{lab.name}: no mermaid diagram")
         if not re.search(r"^Expect: ", text, re.M):
             problems.append(f"{lab.name}: no Expect: line")
-        if not re.search(r"^## Break it", text, re.M):
-            problems.append(f"{lab.name}: no Break it section")
+        if not re.search(r"^### Step \d+: Break it", text, re.M):
+            problems.append(f"{lab.name}: no Break it step")
     assert not problems, "\n".join(problems)
 
 
@@ -199,11 +199,11 @@ def test_known_limits_match_floci():
     assert bullets(floci) and bullets(floci) == bullets(study)
 
 
-def test_walkthrough_has_the_six_sections_and_two_diagrams():
+def test_walkthrough_has_the_five_parts_and_two_diagrams():
     """The start-here walkthrough keeps its problem-first shape, so it can be cut into an explainer."""
     text = (DOCS / "walkthrough.md").read_text()
     assert re.findall(r"^## (.+)$", text, re.M) == [
-        "The problem", "What you build", "How it works", "Run it", "What to watch for", "Where to go next"]
+        "1. Hook & Goal", "2. Picture & Mental Model", "3. Hands-On Steps", "4. Code Pointer", "5. Self-Check"]
     assert text.count("```mermaid") >= 2
 
 

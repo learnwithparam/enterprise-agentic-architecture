@@ -159,18 +159,71 @@ export function layoutProblems(text) {
   return problems;
 }
 
+// A workshop lesson page under docs/learner has five parts, in this order. The headings carry the
+// number so a learner can say "part 3" and mean the same thing as the author.
+export const PARTS = ["1. Hook & Goal", "2. Picture & Mental Model", "3. Hands-On Steps", "4. Code Pointer", "5. Self-Check"];
+export const HOOK_HEADING = `## ${PARTS[0]}`;
+
+function sectionsOf(text) {
+  const out = {};
+  let current = null;
+  let fenced = false;
+  for (const line of text.split("\n")) {
+    if (line.startsWith("```")) fenced = !fenced;
+    const heading = !fenced && /^## (.+)$/.exec(line);
+    if (heading) {
+      current = heading[1].trim();
+      out[current] = [];
+    } else if (current) out[current].push(line);
+  }
+  return out;
+}
+
+export function shapeProblems(text) {
+  const sections = sectionsOf(text);
+  const found = Object.keys(sections);
+  const problems = [];
+  if (found.join("|") !== PARTS.join("|")) {
+    problems.push(`the ## headings are "${found.join('", "')}"; a lesson page has exactly "${PARTS.join('", "')}", in that order`);
+    return problems;
+  }
+  const body = (part) => sections[part].join("\n");
+  const hook = body(PARTS[0]);
+  if (!/\*\*The problem:\*\*/.test(hook)) problems.push('part 1 needs a line that starts "**The problem:**" with the real fault a learner hits without this step');
+  if (!/\*\*Your goal:\*\*/.test(hook)) problems.push('part 1 needs a line that starts "**Your goal:**" with what the learner finishes with');
+  const picture = body(PARTS[1]);
+  if (!/^!\[[^\]]*\]\([^)]+\)/m.test(picture) && !/```mermaid/.test(picture)) problems.push("part 2 needs one picture or diagram, with its caption under it");
+  if (!/^\|.*\|\s*$/m.test(picture) || !/^\|[\s:|-]+\|\s*$/m.test(picture)) problems.push("part 2 needs a table that says what each piece shows and why a learner checks it");
+  const steps = body(PARTS[2]).split(/^### /m).slice(1);
+  if (steps.length === 0) problems.push('part 3 needs at least one "### Step N: ..." heading');
+  for (const step of steps) {
+    const title = step.split("\n")[0].trim();
+    if (!/^Step \d+: \S/.test(title)) problems.push(`step heading "### ${title.slice(0, 40)}" must read "### Step N: what you do"`);
+    if (!/\*\*Expect:\*\*/.test(step) && !/^Expect:/m.test(step)) problems.push(`step "${title.slice(0, 40)}" has no Expect line`);
+    if (!/\*\*Fix if stuck:\*\*/.test(step)) problems.push(`step "${title.slice(0, 40)}" has no "**Fix if stuck:**" line`);
+  }
+  if (!/`[^`]+`/.test(body(PARTS[3]))) problems.push("part 4 names the one or two files where this lives, in backticks");
+  const check = body(PARTS[4]);
+  if (!/\*\*Question:\*\*/.test(check)) problems.push('part 5 needs a "**Question:**" line');
+  if (!/\*\*Answer:\*\*/.test(check)) problems.push('part 5 needs an "**Answer:**" line right under the question');
+  return problems;
+}
+
 // The problems in one page's text, as plain messages.
 export function pageProblems(text) {
   return [...w1Grade(text), ...layoutProblems(text), ...paragraphsOf(text).flatMap(paragraphProblems)];
 }
 
+// A repo moves to the five-part layout page by page. Once one lesson page has the first heading, every
+// lesson page must have all five, so a half-moved repo fails instead of passing quietly.
 export function run(root) {
   const failures = [];
-  for (const rel of learnerPages(root)) {
-    const text = readFileSync(join(root, rel), "utf8");
-    for (const problem of pageProblems(text)) {
-      failures.push(`${rel}: ${problem}`);
-    }
+  const pages = learnerPages(root).map((rel) => ({ rel, text: readFileSync(join(root, rel), "utf8") }));
+  const lessons = pages.filter(({ rel }) => /^docs\/learner\/[^/]+\.md$/.test(rel));
+  const fiveParts = lessons.some(({ text }) => text.includes(HOOK_HEADING));
+  for (const { rel, text } of pages) {
+    const problems = [...pageProblems(text), ...(fiveParts && lessons.some((l) => l.rel === rel) ? shapeProblems(text) : [])];
+    for (const problem of problems) failures.push(`${rel}: ${problem}`);
   }
   return failures;
 }

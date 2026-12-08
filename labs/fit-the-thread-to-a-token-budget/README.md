@@ -1,6 +1,8 @@
 # Fit the thread to a token budget
 
-**The job:** a doctor writes back in the same thread for weeks. Quillon's agents read the question and the
+## 1. Hook & Goal
+
+**The problem:** a doctor writes back in the same thread for weeks. Quillon's agents read the question and the
 messages before it. A model reads only so much, and every token costs money. The thread must fit a budget,
 and it must never lose the question or the latest message.
 
@@ -13,16 +15,12 @@ model, so nothing is invented. The ledger says how many messages were left out, 
 
 The plain safety rules still read the whole thread, so a side effect in an old message is found.
 
-## What you will learn
+**Your goal:** By the end of this lab you can do the following.
 
 - Explain which turns go first when a thread is too long.
 - Prove that the question is never cut.
 
-## Prerequisites
-
-[uv](https://docs.astral.sh/uv/) only. No Floci or API key is needed.
-
-## How it works
+## 2. Picture & Mental Model
 
 ```mermaid
 flowchart TD
@@ -35,14 +33,37 @@ flowchart TD
     E --> F[The model reads the kept messages and the question]
 ```
 
-## Steps
+> **Shows:** the path one request takes in this lab, from the first check to the result.
 
-1. The question and the newest message must stay.
-2. Walk back from the newest message and stop at the first one that does not fit.
+| Check | What the test proves |
+|---|---|
+| 1 | Old turns are dropped first, and the newest turn stays. |
+| 2 | A thread that fits is kept whole, and an inquiry with no thread is sent word for word. |
+| 3 | A question that cannot fit goes to a person. It is not cut. |
 
-These are the `# Step` comments in `fit_thread`.
+## 3. Hands-On Steps
 
-## Run it
+Before you start: [uv](https://docs.astral.sh/uv/) only. No Floci or API key is needed.
+
+The first 2 steps are the `# Step` comments in `fit_thread`. Read each one in the code, then run the lab.
+
+### Step 1: The question and the newest message must stay.
+
+Open `src/hcpagents/agent_context.py` and find `def fit_thread`. The comment `# Step 1: The question and the newest message must stay.` is inside it.
+
+**Expect:** you find the comment `# Step 1: The question and the newest message must stay.` in `fit_thread`.
+
+**Fix if stuck:** search `src/hcpagents/agent_context.py` for `# Step 1`.
+
+### Step 2: Walk back from the newest message and stop at the first one that does not fit.
+
+Open `src/hcpagents/agent_context.py` and find `def fit_thread`. The comment `# Step 2: Walk back from the newest message and stop at the first one that does not fit.` is inside it.
+
+**Expect:** you find the comment `# Step 2: Walk back from the newest message and stop at the first one that does not fit.` in `fit_thread`.
+
+**Fix if stuck:** search `src/hcpagents/agent_context.py` for `# Step 2`.
+
+### Step 3: Run the lab
 
 ```bash
 make lab N=fit-the-thread-to-a-token-budget
@@ -50,53 +71,47 @@ make lab N=fit-the-thread-to-a-token-budget
 
 Expect: 5 passed
 
-## Read
+**Fix if stuck:** check what the lab needs. [uv](https://docs.astral.sh/uv/) only. No Floci or API key is needed.
 
-- `src/hcpagents/agent_context.py`: `count_tokens`, `fit_thread` and `model_text`.
-- `src/hcpagents/case_core.py`: `thread_text` and the `input_tokens_est` on every model call.
-
-## What the test proves
-
-- Old turns are dropped first, and the newest turn stays.
-- A thread that fits is kept whole, and an inquiry with no thread is sent word for word.
-- A question that cannot fit goes to a person. It is not cut.
-
-## Break it, watch the test fail
+### Step 4: Break it and watch the test fail
 
 In `src/hcpagents/agent_context.py`, change `for turn in reversed(thread[:-1]):` to
 `for turn in thread[:-1]:`. The first test fails: the oldest turns would be kept and the newest dropped.
 Put it back.
 
-## What production adds
+**Expect:** The first test fails: the oldest turns would be kept and the newest dropped.
+
+**Fix if stuck:** put the code back as it was, then run `make lab N=fit-the-thread-to-a-token-budget` again. It must pass.
+
+## 4. Code Pointer
+
+- `src/hcpagents/agent_context.py`: `count_tokens`, `fit_thread` and `model_text`.
+- `src/hcpagents/case_core.py`: `thread_text` and the `input_tokens_est` on every model call.
 
 `tests/test_live_g_context.py` runs a real case. It checks the model prompt stays under the budget and that
 the ledger entry `context_trimmed` names how many messages were dropped.
 
-## Check yourself
+## 5. Self-Check
 
-<details>
-<summary>A thread is too long. Which turns are dropped?</summary>
+**Question:** A thread is too long. Which turns are dropped?
 
-The oldest turns. The newest turn stays.
+**Answer:** The oldest turns. The newest turn stays.
 
-</details>
+**Question:** The question alone does not fit. What happens?
 
-<details>
-<summary>The question alone does not fit. What happens?</summary>
+**Answer:** It goes to a person. It is not cut.
 
-It goes to a person. It is not cut.
-
-</details>
-
-## Try next
+### Try next
 
 Pick a learner issue. Write the test that fails first, then fix it.
 
 - [Every open learner issue](https://github.com/learnwithparam/enterprise-agentic-architecture/issues?q=is%3Aopen+label%3Aassignment)
 
-## New words
+### New words
 
 - **token**: A small piece of text that a model counts and charges for.
 - **token budget**: The most tokens one model call may use.
 - **thread**: The chain of messages in one case.
 - **context window**: The amount of text a model can read at once.
+
+**Next:** [Cap model calls per case and day](../cap-model-calls-per-case-and-day/)
