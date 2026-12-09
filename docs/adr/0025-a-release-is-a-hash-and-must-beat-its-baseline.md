@@ -19,13 +19,13 @@ improve?" has no answer.
   fails the gate, so a release that is cheaper but worse, or better but far dearer, is blocked.
 - The first passing run becomes the baseline so a fresh checkout gates. After that only `releases.promote`
   moves it, and it refuses a run that failed or regressed. Promotion is a human act.
-- `releases.diff` shows each metric's change and which manifest parts differ; `GET /api/releases` shows the
+- `releases.diff` shows each metric's change and which manifest parts differ. `GET /api/releases` shows the
   trend with live cost per release.
 
 ## Consequences
 
 - The eval gate needs a database. It already provisions one.
-- Eval cases replay recordings, so cost per case reflects the recorded calls, not live prices; the live
+- Eval cases replay recordings, so cost per case reflects the recorded calls, not live prices. The live
   numbers come from the gateway's spend log.
-- The `hcp release diff` command and a promote route arrive with the CLI (P5.4); until then promotion is a
+- The `hcp release diff` command and a promote route arrive with the CLI (P5.4). Until then promotion is a
   Python call.

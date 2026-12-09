@@ -8,7 +8,7 @@ too, and the count of calls a tenant makes in a day.
 
 **Before:** the only brake is money, and it is checked in one process. A restart forgets it.
 
-**After:** a case may run at most six agent runs and twelve model calls, retries included. A tenant may make
+**After:** a case can run at most six agent runs and twelve model calls, retries included. A tenant can make
 at most 5000 calls a day. The case counts come from the saved case. The day count is a document in the
 tenant's own store, so a new worker sees the same numbers.
 
@@ -74,7 +74,7 @@ Expect: 5 passed
 ### Step 4: Break it and watch the test fail
 
 In `src/hcpagents/agent_caps.py`, change `if calls_today() >= day_cap:` to `if False:`. The day cap test
-fails: a tenant could spend with no daily limit. Put it back.
+fails: a tenant can spend with no daily limit. Put it back.
 
 **Expect:** The day cap test fails: a tenant could spend with no daily limit.
 
@@ -96,7 +96,7 @@ kernel turns the refusal into a review with the rule `cap_exceeded`.
 
 **Question:** What happens with no day cap?
 
-**Answer:** A tenant could spend with no daily limit.
+**Answer:** A tenant can spend with no daily limit.
 
 ### Try next
 
@@ -106,7 +106,7 @@ Pick a learner issue. Write the test that fails first, then fix it.
 
 ### New words
 
-- **cap**: A hard limit on how many times something may happen.
+- **cap**: A hard limit on how many times something can happen.
 - **hop**: One agent run inside a case.
 - **ledger**: The saved record of what the system did.
 - **tenant**: One client company whose data is kept apart from the others.

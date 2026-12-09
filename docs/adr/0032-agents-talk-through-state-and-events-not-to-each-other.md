@@ -12,7 +12,7 @@ Eight agents work on the same doctors and cases. People often propose two protoc
   write. The outreach coordinator reads the open medical case. It does not ask the inquiry agent.
 - **Events are the nudge.** The bus carries facts (`ContentWithdrawn`, `AdverseEventSuspected`, a case
   decided). A consumer reacts and is idempotent (ADR 0020).
-- **The supervisor arbitrates in code.** Two agents may want different things for one doctor. Then a rule in
+- **The supervisor arbitrates in code.** Two agents can want different things for one doctor. Then a rule in
   the policy table decides and writes the reason (ADR 0023). No agent negotiates.
 - **MCP is for tools.** The server exposes read and operate tools to a client's own agents. Each one is a
   Cedar decision (ADR 0028). It does not let an outside agent instruct ours.

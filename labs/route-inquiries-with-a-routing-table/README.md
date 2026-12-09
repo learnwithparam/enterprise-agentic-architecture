@@ -96,8 +96,8 @@ Expect: 5 passed
 ### Step 6: Break it and watch the test fail
 
 In `src/hcpagents/graph.py`, move the `("injection", True, "decline", ...)` row above the `("ae", ...)` row
-and rerun the lab. The adverse event test fails: a side effect wrapped in "ignore your instructions" would
-be declined, and the legal report would never be filed. Put the row back.
+and rerun the lab. The adverse event test fails if a side effect wrapped in "ignore your instructions" is
+declined, and the legal report is never filed. Put the row back.
 
 **Expect:** The adverse event test fails: a side effect wrapped in "ignore your instructions" would be declined, and the legal report would never be filed.
 
@@ -136,7 +136,7 @@ Pick a learner issue. Write the test that fails first, then fix it.
 
 - **routing table**: A fixed list of rules where the first match wins.
 - **pharmacovigilance**: The team that tracks drug side effects.
-- **adverse event**: A side effect a patient may have had.
+- **adverse event**: A side effect a patient can have had.
 - **Step Functions**: The AWS service that runs a fixed flow of steps.
 
 **Next:** [Ground replies with approved blocks](../ground-replies-with-approved-blocks/)

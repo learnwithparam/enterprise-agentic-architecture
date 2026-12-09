@@ -3,7 +3,7 @@
 ## 1. Hook & Goal
 
 **The problem:** a rep's note says "patient developed a rash". At that moment the safety detector fails. A
-failed detector must not turn an adverse event into a normal review item. No note may be dropped.
+failed detector must not turn an adverse event into a normal review item. No note can be dropped.
 
 **Before:** a failing safety model threw away the rule hits. The case went to review, not to
 pharmacovigilance. A detector that stopped quietly dropped notes.

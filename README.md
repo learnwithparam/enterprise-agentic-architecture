@@ -11,7 +11,7 @@ By the end you can:
 - **Trace** a doctor's question from the inbox to a sent reply, a reviewer or pharmacovigilance.
 - **Prove** that every sentence of a reply comes from current, approved content.
 - **Explain** why the model sets facts but plain rules pick the route.
-- **Write** a Cedar policy that limits what an agent may read.
+- **Write** a Cedar policy that limits what an agent can read.
 - **Find** an edit to the audit trail with a hash chain.
 - **Measure** a release with an eval gate that fails on one missed adverse event.
 - **Fix** a real gap in this system, with a test that fails first.

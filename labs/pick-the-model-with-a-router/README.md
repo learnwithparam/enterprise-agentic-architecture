@@ -108,8 +108,8 @@ Expect: 7 passed
 
 ### Step 8: Break it and watch the test fail
 
-In `src/hcpagents/router.py`, change `if SONNET in tried:` to `if False:`. The two-failure test fails: a
-case would loop on Sonnet forever instead of reaching a person. Put it back.
+In `src/hcpagents/router.py`, change `if SONNET in tried:` to `if False:`. The two-failure test fails if a
+case loops on Sonnet forever instead of reaching a person. Put it back.
 
 **Expect:** The two-failure test fails: a case would loop on Sonnet forever instead of reaching a person.
 
@@ -145,6 +145,6 @@ Pick a learner issue. Write the test that fails first, then fix it.
 - **router**: A function that picks which model handles a call.
 - **task class**: The kind of job a call does, such as screening or planning.
 - **escalate**: Move up to the stronger model.
-- **allowlist**: The short list of models the system may call.
+- **allowlist**: The short list of models the system can call.
 
 **Next:** [Bound agent plans with a policy kernel](../bound-agent-plans-with-a-policy-kernel/)

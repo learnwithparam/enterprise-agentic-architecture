@@ -86,7 +86,7 @@ proved on Floci in `tests/test_live_i_phi_vault.py`.
 ### Step 5: Break it and watch the test fail
 
 In `src/hcpagents/phi_vault.py`, in `swap_out`, change the line that swaps phone numbers to `text = text`.
-Step 1 fails: a phone number would reach the model. Put it back.
+Step 1 fails if a phone number reaches the model. Put it back.
 
 **Expect:** Step 1 fails: a phone number would reach the model.
 

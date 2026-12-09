@@ -12,7 +12,7 @@ is a human act, and an improver can only write proposals (ADR 0026).
 
 **Your goal:** By the end of this lab you can do the following.
 
-- Explain why an automatic control may only tighten.
+- Explain why an automatic control can only tighten.
 - Prove that a country is switched off on its own, and never back on.
 
 ## 2. Picture & Mental Model
@@ -129,8 +129,8 @@ Pick a learner issue. Write the test that fails first, then fix it.
 
 ### New words
 
-- **guardian**: A watcher that may only make the rules stricter.
-- **improver**: A helper that may only write proposals.
+- **guardian**: A watcher that can only make the rules stricter.
+- **improver**: A helper that can only write proposals.
 - **override rate**: The share of drafts that reviewers reject.
 - **patrol**: One check of the recent reviewer decisions.
 

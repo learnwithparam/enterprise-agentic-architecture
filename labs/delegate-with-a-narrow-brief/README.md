@@ -97,8 +97,8 @@ Expect: 4 passed
 
 ### Step 7: Break it and watch the test fail
 
-In `src/hcpagents/delegation.py`, change `if block_id not in allowed:` to `if False:`. Step 3 fails: the
-lead would use a United States block for a German doctor. Put it back.
+In `src/hcpagents/delegation.py`, change `if block_id not in allowed:` to `if False:`. Step 3 fails if the
+lead uses a United States block for a German doctor. Put it back.
 
 **Expect:** Step 3 fails: the lead would use a United States block for a German doctor.
 
@@ -132,7 +132,7 @@ Pick a learner issue. Write the test that fails first, then fix it.
 
 - **brief**: The small set of facts handed to a helper for one question.
 - **specialist**: A helper step that answers one sub-question.
-- **block**: A piece of approved text that a reply may quote.
+- **block**: A piece of approved text that a reply can quote.
 - **ledger**: The saved record of what the system did.
 
 **Next:** [Fit the thread to a token budget](../fit-the-thread-to-a-token-budget/)

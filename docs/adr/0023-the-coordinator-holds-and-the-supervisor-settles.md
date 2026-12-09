@@ -4,12 +4,12 @@ Status: accepted, 29 October 2026.
 
 ## Context
 
-Three teams plan contact with the same doctor. Marketing wants an email. A rep wants a visit. Medical has an open question. No one place sees all of it. So a doctor with an unanswered safety question could get a promotion the same week.
+Three teams plan contact with the same doctor. Marketing wants an email. A rep wants a visit. Medical has an open question. No one place sees all of it. So a doctor with an unanswered safety question can get a promotion the same week.
 
 ## Decision
 
 `outreach.coordinate` reads HCP 360. It gives every planned touch one of two actions. One is `propose` (a human
-may still approve it). The other is `hold`. It never sends. Each hold carries the rule that fired (`consent`,
+can still approve it). The other is `hold`. It never sends. Each hold carries the rule that fired (`consent`,
 `frequency_cap`, `open_medical_case`, `content_not_current`, `content_country`, `overlap`). It also carries the case or
 touch behind it. `outreach.run` stores the decision on the touch. It writes each new hold to the ledger.
 `supervisor.arbitrate` settles two proposals within three days of each other by policy. A

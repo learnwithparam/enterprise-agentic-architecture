@@ -2,7 +2,7 @@
 
 ## 1. Hook & Goal
 
-**The problem:** marketing at Quillon asks "may we email this doctor?". The answer must not leak that the doctor
+**The problem:** marketing at Quillon asks "can we email this doctor?". The answer must not leak that the doctor
 has an open medical question, which product it is about, or what the doctor reported.
 
 **Before:** every team read the same tables. The marketing view showed medical case ids and counts, and
@@ -17,7 +17,7 @@ Cedar decides who gets the medical view.
 
 **Your goal:** By the end of this lab you can do the following.
 
-- Explain the three data zones and who may read each.
+- Explain the three data zones and who can read each.
 - Prove that marketing sees a hold, never the case behind it.
 
 ## 2. Picture & Mental Model

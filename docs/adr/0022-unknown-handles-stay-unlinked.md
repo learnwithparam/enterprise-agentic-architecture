@@ -9,7 +9,7 @@ The four channels know a doctor by different handles. They are a CRM id, a marke
 ## Decision
 
 `identity.resolve(channel, source_id)` looks the handle up in the current tenant's HCP list. It compares
-phones by digits and emails by lower case. The national registry id works on any channel. A handle may match
+phones by digits and emails by lower case. The national registry id works on any channel. A handle can match
 no doctor, or more than one. Then it resolves to nothing, and the interaction keeps an empty `hcp_id`.
 `identity.unresolved()` lists those for a human. `identity.link_pending()` links earlier interactions
 once a handle becomes known. Resolution happens inside the insert in `ingest.accept`. So a row is never

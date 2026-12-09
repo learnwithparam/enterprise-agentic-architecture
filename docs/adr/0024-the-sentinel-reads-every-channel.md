@@ -21,7 +21,7 @@ never sent to a doctor.
 ## Consequences
 
 - Safety recall no longer depends on which channel a note arrived by.
-- The model screen is not run on interactions yet. The rule screen is the floor. The model may add hits
-  later. It may never remove them. Adding it means a prompt version and a recording.
+- The model screen is not run on interactions yet. The rule screen is the floor. The model can add hits
+  later. It can never remove them. Adding it means a prompt version and a recording.
 - A freeze has no automatic expiry. That is deliberate. A missed release is safer than a missed freeze.
 - Mutants cover screening, freezing, the freeze rule, the announcement and the two-doctor threshold.

@@ -4,7 +4,7 @@ Status: accepted, 29 October 2026.
 
 ## Context
 
-Eight agents now run on the platform. Without one place that states each agent's goal and its limit, a reader cannot tell what an agent may do alone. Compliance cannot check it either. The console also had to show agents, releases and live case activity. It had to sit behind a real sign-in with several tenants.
+Eight agents now run on the platform. Without one place that states each agent's goal and its limit, a reader cannot tell what an agent can do alone. Compliance cannot check it either. The console also had to show agents, releases and live case activity. It had to sit behind a real sign-in with several tenants.
 
 ## Decision
 
@@ -17,7 +17,7 @@ Eight agents now run on the platform. Without one place that states each agent's
   Pages fetch in the browser with a bearer token. TypeScript is left out to keep the toolchain small.
 - **Sign-in before the shell.** The sign-in screen reads the public `GET /api/login-options` (tenants
   and demo personas, no credentials). Then it exchanges a password for a signed token. Every other call
-  carries that token, and Cedar decides what it may do.
+  carries that token, and Cedar decides what it can do.
 - **Approval is a signature.** The case page asks for the password again before it posts an approval.
 - **Live case activity.** While a case waits for a reviewer, the page follows `/v1/cases/{id}/events`.
 - **A test ties the two sides together.** `tests/test_console.py` fails when a page calls a path that
@@ -26,5 +26,5 @@ Eight agents now run on the platform. Without one place that states each agent's
 ## Consequences
 
 - No server-side rendering. So a page is empty until its data arrives.
-- A static export sets no content security policy of its own. The API should send one header for it.
+- A static export sets no content security policy of its own. The API must send one header for it.
 - `/api/login-options` lists demo personas and is for the local emulator only.

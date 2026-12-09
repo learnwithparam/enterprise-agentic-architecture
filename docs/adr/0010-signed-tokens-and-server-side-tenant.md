@@ -4,7 +4,7 @@ Status: accepted, 29 October 2026. Supersedes the `X-User` header.
 
 ## Context
 
-The API trusted a header that named the user. Anyone who could reach it could be anyone. Nothing tied a request to a client company. Row-level security (ADR 0009) is only as strong as the tenant it is given.
+The API trusted a header that named the user. Anyone who can reach it can be anyone. Nothing tied a request to a client company. Row-level security (ADR 0009) is only as strong as the tenant it is given.
 
 ## Decision
 
@@ -21,7 +21,7 @@ The API trusted a header that named the user. Anyone who could reach it could be
 
 ## Options considered
 
-- **Keep a header behind a gateway.** Rejected: the service would trust the network.
+- **Keep a header behind a gateway.** Rejected: the service trusts the network.
 - **Opaque session ids.** Rejected: needs a session store and gives agents no portable identity.
 
 ## Consequences

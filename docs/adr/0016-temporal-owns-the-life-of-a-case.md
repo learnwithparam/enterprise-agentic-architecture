@@ -9,7 +9,7 @@ A case used to be one coroutine in the API process. If the process died mid-case
 ## Decision
 
 - An inquiry is a Temporal workflow (`workflows.py`). It is deterministic and does no I/O. It asks the
-  kernel whether each step may run. It has an activity run the step (`activities.py`). Then it asks the kernel
+  kernel whether each step can run. It has an activity run the step (`activities.py`). Then it asks the kernel
   again whether the facts imply a route. The workflow is the only durable record. There is no second store of
   progress (ADR 0014 says the same for LangGraph).
 - Each activity rebuilds the case from its document and runs in its tenant. So any worker can run any step.

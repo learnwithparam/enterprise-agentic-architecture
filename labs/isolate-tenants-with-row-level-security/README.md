@@ -80,7 +80,7 @@ Expect: `4 passed`
 ### Step 5: Break it and watch the test fail
 
 In `migrations/001_documents.sql`, change the `docs` policy to `USING (true)` and rerun the lab. The
-migration test fails: the policy no longer checks the tenant, and a fresh database would show every tenant to
+migration test fails if the policy no longer checks the tenant, and a fresh database shows every tenant to
 every other. Put it back.
 
 **Expect:** The migration test fails: the policy no longer checks the tenant, and a fresh database would show every tenant to every other.
@@ -104,7 +104,7 @@ cannot land without it.
 
 **Question:** Why use row level security when the code filters by tenant too?
 
-**Answer:** A code bug could forget a filter. The database refuses the rows anyway.
+**Answer:** A code bug can forget a filter. The database refuses the rows anyway.
 
 ### Try next
 
@@ -115,7 +115,7 @@ Pick a learner issue. Write the test that fails first, then fix it.
 ### New words
 
 - **row level security**: A database rule that shows each user only the rows they own.
-- **RLS policy**: The rule that says which rows a role may read or write.
+- **RLS policy**: The rule that says which rows a role can read or write.
 - **tenant**: One client company whose data is kept apart from the others.
 - **migration**: A saved change to the database layout.
 

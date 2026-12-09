@@ -31,7 +31,7 @@ flowchart LR
 
 **Who:** the head of medical information, a German medical reviewer, the pharmacovigilance intake lead, a brand lead, the CRM owner, a compliance officer and the platform team on AWS.
 
-**Ask each of them:** what happened the last time a question went wrong, what they would need to see before trusting a reply that no human read, and which number they are judged on.
+**Ask each of them:** what happened the last time a question went wrong, what they need to see before trusting a reply that no human read, and which number they are judged on.
 
 **Produce:** the problem statement in Part A section 1, written so each of them recognises their own words, and the six riskiest assumptions ranked by how much of the design falls over if each one is false.
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## Test the riskiest assumptions, days 3 to 5
 
-Each assumption gets the cheapest test that could prove it false.
+Each assumption gets the cheapest test that can prove it false.
 
 | Assumption | Test | Pass looks like |
 |---|---|---|
@@ -50,11 +50,11 @@ Each assumption gets the cheapest test that could prove it false.
 | Country rules can be written as data | Write the German label scope, promotional cap and disclosure as TOML with a reviewer | The reviewer reads it and agrees it is the rule |
 | Claude runs where the data must stay | Check Bedrock availability for Haiku 5.5 in the EU regions with the platform team | A region and an inference profile are named |
 
-A failed test changes the plan the same day. The slice in this repository assumes every test passed. It uses synthetic data shaped like what each test should find.
+A failed test changes the plan the same day. The slice in this repository assumes every test passed. It uses synthetic data shaped like what each test must find.
 
 ## Decide the architecture, days 4 to 6
 
-Write one ADR for each decision that would cost a lot to reverse. List the options considered and the failure each one prevents. The seven in `docs/adr/` are the decisions for this slice. Each names the test that enforces it. So the decision cannot quietly drift once the code exists.
+Write one ADR for each decision that costs a lot to reverse. List the options considered and the failure each one prevents. The seven in `docs/adr/` are the decisions for this slice. Each names the test that enforces it. So the decision cannot quietly drift once the code exists.
 
 Review them in one session with the architect who owns the AWS landing zone and with Compliance. The two groups reject different things. The architect rejects new moving parts. Compliance rejects anything it cannot audit.
 

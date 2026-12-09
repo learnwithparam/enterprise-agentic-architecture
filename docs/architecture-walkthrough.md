@@ -129,7 +129,7 @@ Tests: every route needs a token. Every table has row-level security. A tenant B
 
 ### 2. It may hide an adverse event or an injection
 
-`rules.py` screens every message with keywords. They never depend on a model. The safety agent quotes the passage. A possible adverse event goes to pharmacovigilance whatever else the message asks. The model never sees it again. The **policy kernel** makes this hold (`kernel.py`, from the routing table in `graph.py`). It checks every step an agent plans against the table. It refuses any plan that would skip a safety step (ADR 0013).
+`rules.py` screens every message with keywords. They never depend on a model. The safety agent quotes the passage. A possible adverse event goes to pharmacovigilance whatever else the message asks. The model never sees it again. The **policy kernel** makes this hold (`kernel.py`, from the routing table in `graph.py`). It checks every step an agent plans against the table. It refuses any plan that skips a safety step (ADR 0013).
 
 ```mermaid
 flowchart TD
@@ -151,7 +151,7 @@ The diagram is a picture of `graph.ROUTING`. `graph.asl()` emits the same table 
 
 ### 3. The inquiry agent plans
 
-The inquiry agent splits the message into questions. It retrieves, selects blocks and checks that every question is covered. If not, it tries once more (`plan.py`, a LangGraph graph; ADR 0014). It is a bounded loop. It cannot run more than a fixed number of cycles. The kernel checks every transition. The model chooses block ids. It never writes a sentence a doctor reads (ADR 0002).
+The inquiry agent splits the message into questions. It retrieves, selects blocks and checks that every question is covered. If not, it tries once more (`plan.py`, a LangGraph graph. ADR 0014). It is a bounded loop. It cannot run more than a fixed number of cycles. The kernel checks every transition. The model chooses block ids. It never writes a sentence a doctor reads (ADR 0002).
 
 ```mermaid
 sequenceDiagram

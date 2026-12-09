@@ -76,7 +76,7 @@ Expect: 5 passed
 ### Step 4: Break it and watch the test fail
 
 In `src/hcpagents/agent_context.py`, change `for turn in reversed(thread[:-1]):` to
-`for turn in thread[:-1]:`. The first test fails: the oldest turns would be kept and the newest dropped.
+`for turn in thread[:-1]:`. The first test fails if the oldest turns are kept and the newest dropped.
 Put it back.
 
 **Expect:** The first test fails: the oldest turns would be kept and the newest dropped.
@@ -110,7 +110,7 @@ Pick a learner issue. Write the test that fails first, then fix it.
 ### New words
 
 - **token**: A small piece of text that a model counts and charges for.
-- **token budget**: The most tokens one model call may use.
+- **token budget**: The most tokens one model call can use.
 - **thread**: The chain of messages in one case.
 - **context window**: The amount of text a model can read at once.
 

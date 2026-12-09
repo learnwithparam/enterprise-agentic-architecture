@@ -6,8 +6,8 @@
 text must not change, and the content it uses must not be pulled.
 
 **Before:** the signature said only "this person approved". The send checked the sentences again, but nothing
-tied the approval to the reply the reviewer saw. A reviewer could also spend time on a draft whose source had
-been withdrawn an hour ago.
+tied the approval to the reply the reviewer saw. A reviewer can also spend time on a draft whose source was
+withdrawn an hour ago.
 
 **After:** the signature covers a digest of the exact reply. The digest holds the text, each block and its version, the doctor,
 the country, the release and the draft version. The ledger key signs the digest. The send works the digest out

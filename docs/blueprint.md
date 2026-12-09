@@ -77,7 +77,7 @@ Who gets which view of a doctor. Cedar decides it, in `policies/cedar/zones.ceda
 | content_owner | commercial | Profile and holds only |
 | field_rep | commercial | Profile and holds only |
 
-What may be said to whom. Each content block carries a type and an audience. The search filters on the audience before it ranks anything.
+What can be said to whom. Each content block carries a type and an audience. The search filters on the audience before it ranks anything.
 
 | Block type | Doctor | Rep | Chatbot |
 |---|---|---|---|

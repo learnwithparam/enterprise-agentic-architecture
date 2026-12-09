@@ -36,7 +36,7 @@ This is a platform for many clients. It answers doctors' inquiries. It sends eve
 
 Around that sit a policy kernel and a model router. There is also an audit ledger that cannot be rewritten. Reviewers get a console.
 
-An eval gate decides whether a new prompt may ship. The first tenant is Quillon Biopharma. The second is Marlowe Therapeutics.
+An eval gate decides whether a new prompt can ship. The first tenant is Quillon Biopharma. The second is Marlowe Therapeutics.
 
 One inquiry passes three small agents. Then code decides.
 

@@ -10,7 +10,7 @@ Staff use the console. A client's own systems, scripts and agents need the platf
 
 - **One middleware.** `/api`, `/v1` and `/mcp` all pass `verified_token_on_every_api_call`. It needs a verified
   bearer token. It sets the tenant from the token. For `/v1` and `/mcp` it also applies a per-user request budget.
-- **/v1 is the contract.** `/api` follows the console and may change with it. `/v1` is read and operate
+- **/v1 is the contract.** `/api` follows the console and can change with it. `/v1` is read and operate
   only. It has cases, a server-sent-events stream per case, dead letters with replay, release trend, diff and
   promote. Replay and promote are Cedar actions for compliance (`compliance.cedar`).
 - **Rate limit.** `ratelimit.hit` counts requests per tenant and user in one-minute windows in Valkey. It

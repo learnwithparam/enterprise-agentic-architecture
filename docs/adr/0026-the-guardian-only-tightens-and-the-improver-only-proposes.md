@@ -9,7 +9,7 @@ An always-on system needs something that watches its own limits. It also needs s
 ## Decision
 
 - **Guardian.** It counts reviewed AI drafts per country from the ledger (approved and rejected). Say at
-  least `min_decisions` have been reviewed. Say the rejected share is above `max_override_rate`
+  least `min_decisions` are reviewed. Say the rejected share is above `max_override_rate`
   (`policies/autonomy.toml`, `[guardian]`). Then it switches that country's automatic replies off. It writes a
   `guardian_lowered` ledger entry. It has no code path that sets `enabled` to true. A human raises it with
   `cases.set_autonomy` (Cedar checked). The count restarts from that change. So old rejections do not

@@ -4,7 +4,7 @@ Status: accepted, 15 October 2026
 
 ## Context
 
-Most agent systems let the agent pick its own next step. That agent may be a planner with subagents, or one
+Most agent systems let the agent pick its own next step. That agent can be a planner with subagents, or one
 model with every tool. In medical information the route is the rule the law cares about. An adverse event
 must reach pharmacovigilance. An off-label question must reach Medical. A route the model picks can change.
 A new prompt, a new model or a new wording of the question can change it. Then nobody can show Compliance the
@@ -20,8 +20,8 @@ Step Functions definition (`asl()`).
 ## Options considered
 
 - **Model-delegated subagents.** Flexible, and the right shape for open-ended work. Rejected: the route
-  would not be easy to review or repeat.
-- **Rules in the prompt.** Rejected: a prompt is not a policy; it cannot be tested for every combination.
+  is not easy to review or repeat.
+- **Rules in the prompt.** Rejected: a prompt is not a policy. It cannot be tested for every combination.
 - **A fixed graph with a routing table.** Chosen.
 
 ## Consequences

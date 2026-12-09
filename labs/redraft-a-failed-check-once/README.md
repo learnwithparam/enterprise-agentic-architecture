@@ -3,17 +3,17 @@
 ## 1. Hook & Goal
 
 **The problem:** an agent picks approved blocks for a doctor's question. Sometimes the pick fails the grounding
-check, for example because a block was withdrawn a minute ago. The system should try to fix it, and it should
+check, for example because a block was withdrawn a minute ago. The system must try to fix it, and it must
 not try forever.
 
-**Before:** a failed check sends the case to a reviewer at once. A cheap fix that the model could have made
+**Before:** a failed check sends the case to a reviewer at once. A cheap fix that the model can have made
 costs a person's time. The opposite risk is a loop that keeps asking the model until it says yes.
 
 **After:** a failed check gets exactly one redraft. The model picks blocks again and is told what failed. The
 same check reads the new pick. If it fails again, or the model returns no usable block, the case is not
 grounded and the routing table sends it to a reviewer. The model only picks ids and never writes the reply.
 
-A refused pick is also told why. The plan may drop an id that no search returned for this product and country. Then the next try names the refused id and says to choose only ids a search returns.
+A refused pick is also told why. The plan can drop an id that no search returned for this product and country. Then the next try names the refused id and says to choose only ids a search returns.
 
 **Your goal:** By the end of this lab you can do the following.
 
@@ -88,7 +88,7 @@ Expect: 5 passed
 ### Step 5: Break it and watch the test fail
 
 In `src/hcpagents/agent_redraft.py`, change `if not new_ids:` to `if False:` and rerun the lab. The test for
-no usable block fails: an empty redraft would be checked as a reply with no answer in it. Put it back.
+no usable block fails if an empty redraft is checked as a reply with no answer in it. Put it back.
 
 **Expect:** The test for no usable block fails: an empty redraft would be checked as a reply with no answer in it.
 

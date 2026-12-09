@@ -9,7 +9,7 @@ safe to run on a regulated message if some part of the system is not negotiable 
 screen produces a fluent reply and no safety report.
 
 **After:** agents choose how to do a step. The kernel owns which steps exist, their order, which facts each
-may set, and how many cycles a loop may take. Every step is checked before it runs and every route before
+can set, and how many cycles a loop can take. Every step is checked before it runs and every route before
 it is returned. A violation fails closed to a reviewer, with nothing drafted or sent.
 
 **Your goal:** By the end of this lab you can do the following.
@@ -89,7 +89,7 @@ Expect: 5 passed
 ### Step 6: Break it and watch the test fail
 
 In `src/hcpagents/kernel.py`, delete the `if node != ORDER[len(done)]:` check in `check_step`. The
-out-of-order test fails: a plan could now run retrieval before the safety screen. Put it back.
+out-of-order test fails: a plan can now run retrieval before the safety screen. Put it back.
 
 **Expect:** The out-of-order test fails: a plan could now run retrieval before the safety screen.
 
@@ -122,7 +122,7 @@ Pick a learner issue. Write the test that fails first, then fix it.
 
 ### New words
 
-- **policy kernel**: The fixed code that decides which steps may run and in what order.
+- **policy kernel**: The fixed code that decides which steps can run and in what order.
 - **fail closed**: When a check fails, stop and hand the case to a person.
 - **route**: The place a case is sent next, such as send or reviewer.
 - **fact**: A value a step sets, such as whether a message holds an adverse event.

@@ -28,5 +28,5 @@ The platform has an API, a Temporal worker, an MCP server and an ingestion path.
 ## Alternatives rejected
 
 - **Microservice per agent.** Rejected: that is eight network boundaries. Each needs its own authentication,
-  tracing and tenant propagation. It would protect nothing that the module boundary does not already protect.
+  tracing and tenant propagation. It protects nothing that the module boundary does not already protect.
 - **EKS.** Rejected: the cluster is the largest cost and the largest attack surface, for two services.

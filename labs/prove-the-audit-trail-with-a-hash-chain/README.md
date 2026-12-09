@@ -11,7 +11,7 @@ the real one.
 
 **After:** each ledger entry is hashed together with the hash before it (`ledger.digest`). So editing any
 past entry breaks the chain at that entry. Every tenth hash is signed with a KMS key. Every entry is also
-written to an S3 bucket under Object Lock in compliance mode for ten years. An insider may rewrite the
+written to an S3 bucket under Object Lock in compliance mode for ten years. An insider can rewrite the
 chain from the edit onwards, but still cannot forge the signatures or delete the archived copies.
 
 **Your goal:** By the end of this lab you can do the following.
@@ -89,7 +89,7 @@ Expect: 5 passed
 ### Step 5: Break it and watch the test fail
 
 In `src/hcpagents/ledger.py`, change `digest` to hash only the entry: replace `(prev + json.dumps(` with
-`(json.dumps(` and rerun the lab. "Each hash covers the one before it" fails: entries could now be removed
+`(json.dumps(` and rerun the lab. "Each hash covers the one before it" fails: entries can now be removed
 or reordered without changing any hash. Put it back.
 
 **Expect:** "Each hash covers the one before it" fails: entries could now be removed or reordered without changing any hash.

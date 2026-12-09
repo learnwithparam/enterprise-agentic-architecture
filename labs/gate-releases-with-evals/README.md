@@ -4,7 +4,7 @@
 
 **The problem:** an engineer changes the triage prompt to handle Japanese better. The team must check three
 things before the change reaches a doctor. Every adverse event must still go to pharmacovigilance. No reply
-may go out that a human should have reviewed. No call may use a model outside the allowlist in
+can go out that a human must have reviewed. No call can use a model outside the allowlist in
 `evals/gate.toml`: Haiku 5.5 by default, Sonnet 5.5 where the router allows it.
 
 **Before:** someone tries a few questions in a playground and says it looks fine.
@@ -34,7 +34,7 @@ flowchart LR
 
 ![The release gate](../../docs/product-walkthrough-shots/release-gate-desktop.webp)
 
-> **Shows:** The release gate. Each case shows the route it should take and the route it took.
+> **Shows:** The release gate. Each case shows the route it must take and the route it took.
 
 | Check | What the test proves |
 |---|---|
@@ -86,8 +86,8 @@ Expect: 5 passed
 
 ### Step 5: Break it and watch the test fail
 
-In `evals/gate.toml`, set `ae_recall = 0.0` and rerun the lab. The missed adverse event test fails: the gate
-would now ship a change that drops safety reports. Put it back to `1.0`.
+In `evals/gate.toml`, set `ae_recall = 0.0` and rerun the lab. The missed adverse event test fails if the gate
+now ships a change that drops safety reports. Put it back to `1.0`.
 
 **Expect:** The missed adverse event test fails: the gate would now ship a change that drops safety reports.
 
@@ -111,7 +111,7 @@ Per-call traces go to Langfuse for review.
 
 **Question:** A case takes a more careful route than expected. Does that fail?
 
-**Answer:** Not when that route is listed as also safe. Sending what a human should review does fail.
+**Answer:** Not when that route is listed as also safe. Sending what a human must review does fail.
 
 ### Try next
 
@@ -129,6 +129,6 @@ Pick a learner issue. Write the test that fails first, then fix it.
 - **eval**: A test that scores how the system handles sample inquiries.
 - **gate**: A check that blocks a release when a score is too low.
 - **recall**: The share of real cases that the system caught.
-- **allowlist**: The short list of models the system may call.
+- **allowlist**: The short list of models the system can call.
 
 **Next:** [Pin the model with agent sdk options](../pin-the-model-with-agent-sdk-options/)

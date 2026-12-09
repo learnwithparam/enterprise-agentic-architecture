@@ -3,8 +3,8 @@
 ## 1. Hook & Goal
 
 **The problem:** the eval gate passed on Claude Haiku 5.5. Production must run that exact model with that
-exact prompt. Nothing from the machine it runs on may change what the agent can do. That means a
-developer's `~/.claude` settings, plugins, MCP servers or slash commands. Nothing may change which model a
+exact prompt. Nothing from the machine it runs on can change what the agent can do. That means a
+developer's `~/.claude` settings, plugins, MCP servers or slash commands. Nothing can change which model a
 background call uses either.
 
 **Before:** the Agent SDK starts the Claude Code runtime with whatever settings it finds. A plugin adds a
@@ -76,7 +76,7 @@ Expect: 4 passed
 ### Step 4: Break it and watch the test fail
 
 In `src/hcpagents/agents.py`, change `setting_sources=[]` to `setting_sources=["user"]` and rerun the
-lab. The isolation test fails: the agent would now load your own Claude settings. Put it back.
+lab. The isolation test fails if the agent now loads your own Claude settings. Put it back.
 
 **Expect:** The isolation test fails: the agent would now load your own Claude settings.
 
@@ -99,7 +99,7 @@ backstop, not the control.
 
 **Question:** What goes wrong if the agent loads your own Claude settings?
 
-**Answer:** Your settings could change its model or tools, so the run is no longer the one we tested.
+**Answer:** Your settings can change its model or tools, so the run is no longer the one we tested.
 
 ### Try next
 

@@ -4,7 +4,7 @@ Status: accepted, 15 October 2026
 
 ## Context
 
-Tests, evals, CI and every demo would otherwise call the model. That costs money on every run. It gives a slightly different answer each time. It makes a failing test impossible to repeat.
+Tests, evals, CI and every demo otherwise calls the model. That costs money on every run. It gives a slightly different answer each time. It makes a failing test impossible to repeat.
 
 ## Decision
 

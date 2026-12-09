@@ -132,8 +132,8 @@ Pick a learner issue. Write the test that fails first, then fix it.
 ### New words
 
 - **Cedar**: A readable language for writing permission rules.
-- **PreToolUse hook**: Code that runs before an agent calls a tool and may refuse the call.
-- **allowlist**: The short list of tools an agent may use.
+- **PreToolUse hook**: Code that runs before an agent calls a tool and can refuse the call.
+- **allowlist**: The short list of tools an agent can use.
 - **Verified Permissions**: The AWS service that checks Cedar rules.
 
 **Next:** [Prove the audit trail with a hash chain](../prove-the-audit-trail-with-a-hash-chain/)

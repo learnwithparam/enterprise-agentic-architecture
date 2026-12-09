@@ -4,7 +4,7 @@ Status: accepted, 29 October 2026.
 
 ## Context
 
-A reviewer may take two days. A request cannot wait that long. A process that holds the wait loses it on a restart. Approving a reply is also a regulated act. You must be able to prove who approved it, and that it was them.
+A reviewer can take two days. A request cannot wait that long. A process that holds the wait loses it on a restart. Approving a reply is also a regulated act. You must be able to prove who approved it, and that it was them.
 
 ## Decision
 

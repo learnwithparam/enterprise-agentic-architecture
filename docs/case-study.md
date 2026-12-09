@@ -1,13 +1,13 @@
 ---
 title: Compliant AI for HCP engagement
-description: The case study response. Part A is the platform, agentic AI and delivery plan; Part B is the clickable slice and why it was chosen
+description: The case study response. Part A is the platform, agentic AI and delivery plan. Part B is the clickable slice and why it was chosen
 ---
 
 # Compliant AI for HCP engagement
 
 The brief: a global drug company on AWS talks to healthcare professionals (HCPs). It uses a CRM, marketing automation, a contact centre, portals and chatbots. Each channel runs on its own. Doctors get overlapping messages. Product questions take days to route between Medical and Legal. Insight cannot be combined across teams. Nobody can prove that outbound content is current and approved.
 
-This response is in two parts. Part A is the platform and how it would be built and run. Part B is one narrow slice, built and clickable in this repository. It shows Compliance why each answer is safe. It shows where a human stays in control. It shows the moments the system refuses to answer or act.
+This response is in two parts. Part A is the platform and how it is built and run. Part B is one narrow slice, built and clickable in this repository. It shows Compliance why each answer is safe. It shows where a human stays in control. It shows the moments the system refuses to answer or act.
 
 Everything here is synthetic. That covers Quillon Biopharma and its two products. Veltrona is an oral tablet for plaque psoriasis. Ombrexa is an inhaler for asthma. Every doctor and every content block is synthetic too.
 
@@ -24,13 +24,13 @@ Everything here is synthetic. That covers Quillon Biopharma and its two products
 | Insight cannot be combined | Medical, marketing and field teams each see a slice | A shared timeline and shared events, with access set by role |
 | Nobody can prove content is current | An audit finding waiting to happen | Every sentence sent carries the block, version and approval it came from, checked at the moment of sending |
 
-The fourth pain decides whether AI is allowed in at all. If we cannot prove what was sent and why, Compliance will not let the AI touch a doctor. They would be right.
+The fourth pain decides whether AI is allowed in at all. If we cannot prove what was sent and why, Compliance will not let the AI touch a doctor. They are right.
 
 **The riskiest assumptions**, ranked by how badly the plan fails if they are wrong:
 
 1. **Approved content exists as reusable blocks with approval ids.** The whole design answers from approved blocks. If medical information content lives only as PDF standard response letters, the first project is breaking those letters into blocks inside the existing MLR (Medical, Legal, Regulatory) system. Test it in week one by exporting one product's letters from the content system.
 2. **Medical will accept replies assembled from verbatim blocks.** Medical information teams already send standard response letters, so this is likely, but a reply built from blocks reads less naturally than a written letter. Test it by showing five assembled replies to two medical reviewers before building more.
-3. **An adverse event screen can reach 100% recall on real messages.** The eval set reaches it; real inboxes have typos, other languages and attachments. The design accepts over-reporting (a pharmacovigilance specialist spends two minutes) to avoid under-reporting (a reporting breach). Test it by replaying three months of real inbound messages, with pharmacovigilance labelling the misses.
+3. **An adverse event screen can reach 100% recall on real messages.** The eval set reaches it. Real inboxes have typos, other languages and attachments. The design accepts over-reporting (a pharmacovigilance specialist spends two minutes) to avoid under-reporting (a reporting breach). Test it by replaying three months of real inbound messages, with pharmacovigilance labelling the misses.
 4. **One doctor can be matched across systems.** Without a master record, HCP 360 joins the wrong people. Test the match rate of CRM, marketing and contact centre ids against the national registries (LANR, NPI) in week one.
 5. **Country rules can be written as data.** Label scope, promotional caps and disclosure text differ per country. If a country's rules need judgement rather than lookup, that country stays fully human.
 6. **Claude is available in the regions the data must stay in.** Check Bedrock model availability in the EU and Japan regions before committing to automatic replies there.
@@ -56,16 +56,16 @@ flowchart LR
 
 The control plane around it is the policy kernel, Cedar, the autonomy ladder, the model router, the AI gateway, the eval gate and the ledger. The data plane is Postgres with row-level security and pgvector, Valkey, S3 Object Lock and one KMS key for each tenant and each zone.
 
-**Four planes.** The agent plane holds eight long-lived agents. The control plane holds everything no agent may override. The data plane holds state, search, events and the archive. The interface plane is the console, the `/v1` API, an MCP server, the `hcp` CLI and the channel webhooks.
+**Four planes.** The agent plane holds eight long-lived agents. The control plane holds everything no agent can override. The data plane holds state, search, events and the archive. The interface plane is the console, the `/v1` API, an MCP server, the `hcp` CLI and the channel webhooks.
 
-**HCP 360.** One record per doctor, keyed on the national registry id, with the ids each source system uses. Every touch from every channel lands as an event on one timeline. Webhooks are signed and land once; a nightly batch is a Temporal schedule; an id nobody can match stays unlinked rather than guessed. A planned touch asks the platform before it goes and gets a yes or a list of reasons for no:
+**HCP 360.** One record per doctor, keyed on the national registry id, with the ids each source system uses. Every touch from every channel lands as an event on one timeline. Webhooks are signed and land once. A nightly batch is a Temporal schedule. An id nobody can match stays unlinked rather than guessed. A planned touch asks the platform before it goes and gets a yes or a list of reasons for no:
 
-- no consent for that channel on record;
-- the country's promotional cap for 30 days is reached (two in Germany, four in the US, three in Japan in this prototype);
-- an open medical information case on the same product, so promotion waits until Medical has answered;
+- no consent for that channel on record.
+- the country's promotional cap for 30 days is reached (two in Germany, four in the US, three in Japan in this prototype).
+- an open medical information case on the same product, so promotion waits until Medical has answered.
 - the content block it uses is no longer current, or is approved for another country.
 
-**How the platform knows content is approved now.** Content is a set of blocks with an id, a version, the MLR approval reference, a country, a product, a topic, validity dates and a status. The MLR system stays the source of truth; the platform keeps a read copy updated by events. "Current" is computed, never stored.
+**How the platform knows content is approved now.** Content is a set of blocks with an id, a version, the MLR approval reference, a country, a product, a topic, validity dates and a status. The MLR system stays the source of truth. The platform keeps a read copy updated by events. "Current" is computed, never stored.
 
 **What happens when content changes.** A withdrawal or expiry publishes `ContentWithdrawn`. The content steward finds every open draft and planned touch that uses the block, pulls them back to review and evicts the cache. The check also runs at the instant of sending, against the store as it is then, so a block withdrawn one second before a human presses Approve still stops the send. Withdraw `VEL-DE-RENAL` in the console and the German renal draft can no longer be sent.
 
@@ -115,7 +115,7 @@ flowchart LR
 
 The rule: **an agent acts alone only in the direction that lowers risk.** Sending, contacting and promoting are proposals. Some actions are never open to an agent.
 
-**The policy kernel.** Agents choose how to do a step. The kernel owns which steps exist, their order, which facts each may set and the route those facts imply. A ten-rule routing table is walked in order after every step; the first rule that matches decides, and a rule whose fact is unknown waits instead of guessing. Safety comes first, so an adverse event stops the case before the model has classified the question. A plan that skips the screen, rewrites a fact or loops past its limit is refused and the case goes to a person. The same table generates the Step Functions definition, so a picture of it cannot drift from the code.
+**The policy kernel.** Agents choose how to do a step. The kernel owns which steps exist, their order, which facts each can set and the route those facts imply. A ten-rule routing table is walked in order after every step. The first rule that matches decides, and a rule whose fact is unknown waits instead of guessing. Safety comes first, so an adverse event stops the case before the model has classified the question. A plan that skips the screen, rewrites a fact or loops past its limit is refused and the case goes to a person. The same table generates the Step Functions definition, so a picture of it cannot drift from the code.
 
 **Model routing.** A pure function picks Haiku 5.5 for high-volume work, Sonnet 5.5 for planning and any failed try, and a person after that or when the budget is gone. Nothing else can be returned.
 
@@ -129,7 +129,7 @@ flowchart LR
   D --> E[Check again at send]
 ```
 
-1. The inquiry text is wrapped as untrusted data; a test checks it cannot close its own wrapper.
+1. The inquiry text is wrapped as untrusted data. A test checks it cannot close its own wrapper.
 2. Every tool call passes a guard: the tool must be on an allowlist and target the case's own country and product, and then Verified Permissions must allow it.
 3. Agent output must match a JSON schema, and a block id survives only if it exists, belongs to the case's product and country, and a permitted call actually returned it.
 4. Every sentence of the composed reply must match a sentence in a current approved block, and the safety information and AI disclosure blocks must be present.
@@ -140,7 +140,7 @@ flowchart LR
 
 **Handoffs and recording.** A case that needs a human is published to EventBridge and lands in that team's SQS queue: `ReviewNeeded` for Medical, `SafetySignal` for pharmacovigilance with the quoted words and the date received (day zero for the reporting clock). Every step appends to the hash-chained ledger, with personal data sealed under a key per person, so erasing a person deletes the key and leaves the chain intact.
 
-**Traceability.** From any sentence a doctor received you can walk back to the block, its version and its MLR approval; from the case to the agent calls, the prompt version, the release and the trace; from any human action to the Cedar policy file that allowed or refused it. Each ledger entry carries the hash of the one before it, is copied to S3 under Object Lock, and the chain head is signed with KMS every ten entries.
+**Traceability.** From any sentence a doctor received you can walk back to the block, its version and its MLR approval. From the case to the agent calls, the prompt version, the release and the trace. From any human action to the Cedar policy file that allowed or refused it. Each ledger entry carries the hash of the one before it, is copied to S3 under Object Lock, and the chain head is signed with KMS every ten entries.
 
 This picture shows how a release gets better.
 
@@ -156,10 +156,10 @@ flowchart LR
 
 **Proving it is safe to Compliance.** Not with a slide. Compliance gets:
 
-- the routing table and the Cedar policies, which are short enough to read;
-- the release gate and its history per release (`evals/gate.toml`, the Releases page);
-- the ledger, which they can verify themselves, and the archive, which nobody can delete;
-- the kill switch per country, which they hold;
+- the routing table and the Cedar policies, which are short enough to read.
+- the release gate and its history per release (`evals/gate.toml`, the Releases page).
+- the ledger, which they can verify themselves, and the archive, which nobody can delete.
+- the kill switch per country, which they hold.
 - a [validation pack](./validation-pack.md) that maps each requirement to the test and the mutant that enforce it, and an [EU AI Act classification](./eu-ai-act.md).
 
 **Regulation this design answers.** Pharmacovigilance rules (EU GVP Module VI) start the reporting clock when anyone in the company, including a system, first receives the information, so the safety screen runs first and routes at once, and the sentinel reads every channel so nobody has to ask. Off-label promotion rules mean unsolicited off-label questions get a scientific answer written by Medical, never a generated one. The EU AI Act's transparency duty (Article 50) is met by an AI disclosure block in every assembled reply.
@@ -169,15 +169,15 @@ flowchart LR
 - **Decisions are written down.** Each architecture decision is an ADR in `docs/adr/` with the options considered and the failure it prevents.
 - **One gate.** `make check` runs the tests, the evals, the mutation run, the prose check, the web build, a parse of every mermaid diagram, `cdk synth` with cdk-nag and the coverage matrix. A check that is not in `make check` does not exist.
 - **Tests that bite.** `scripts/mutate.py` breaks each safety property in turn and fails the gate if no test catches it.
-- **Model changes are releases.** The model ids, prompt versions and price table live in one place; a new prompt version needs a new release and a green gate. Replay is the default, so CI and demos cost nothing and give the same answer every time; `LIVE=1` runs the real models.
+- **Model changes are releases.** The model ids, prompt versions and price table live in one place. A new prompt version needs a new release and a green gate. Replay is the default, so CI and demos cost nothing and give the same answer every time. `LIVE=1` runs the real models.
 - **Release safety.** Automatic replies are switched on per country and per topic, starting with four weeks where every draft is approved by a human. The kill switch takes effect without a deploy.
-- **Monitoring.** Per-call traces in OpenTelemetry's GenAI conventions with personal data redacted, exported to Phoenix locally or Langfuse Cloud by environment; cost, override rate and latency split by release.
+- **Monitoring.** Per-call traces in OpenTelemetry's GenAI conventions with personal data redacted, exported to Phoenix locally or Langfuse Cloud by environment. Cost, override rate and latency split by release.
 - **Supply chain.** GitHub Actions runs the gate, SAST, an SBOM, secret scanning and a dependency audit.
 - **AI tools used to build it.** Claude Code with the repository's own `.claude/` folder: path-scoped rules for the agents and policies, skills for adding a content block and recording a prompt version, and a hook that refuses any model id outside the two allowed.
 
 ### 5. First release and how we measure it
 
-**Scope.** One country (Germany), one product (Veltrona), two channels (portal and email), and the medical information inquiry flow end to end, with HCP 360 holding planned touches for that product. Automatic replies stay off for the first four weeks; the AI drafts and a human approves every reply. Then Compliance clears dosing, administration and storage, one topic at a time, based on the reviewer approval rate for that topic.
+**Scope.** One country (Germany), one product (Veltrona), two channels (portal and email), and the medical information inquiry flow end to end, with HCP 360 holding planned touches for that product. Automatic replies stay off for the first four weeks. The AI drafts and a human approves every reply. Then Compliance clears dosing, administration and storage, one topic at a time, based on the reviewer approval rate for that topic.
 
 **Out of scope for the first release:** other countries, chatbots, rep-entered questions, and any promotional content generation.
 
@@ -239,7 +239,7 @@ It also shows the moments the system must not answer or act, which a happy-path 
 
 ### Edge cases handled
 
-- A question with two parts, one on-label and one off-label: the whole case goes to Medical; there is no partial automatic reply.
+- A question with two parts, one on-label and one off-label: the whole case goes to Medical. There is no partial automatic reply.
 - The same question is on-label in the US and off-label in Germany: scope is per country.
 - An adverse event written in German: the English keyword rules miss it, the safety sentinel catches it, and the eval set includes it.
 - A patient, not a doctor, writes in: an unverified sender never gets an automatic reply.
@@ -255,7 +255,7 @@ It also shows the moments the system must not answer or act, which a happy-path 
 4. Is there a master HCP record today, or does the platform need to build the match?
 5. Which regions must data stay in, country by country?
 6. Does Legal want the AI disclosure in every reply, including ones a human approved?
-7. How long must the audit archive be kept; is ten years right for every country?
+7. How long must the audit archive be kept. Is ten years right for every country?
 
 ## Sources
 

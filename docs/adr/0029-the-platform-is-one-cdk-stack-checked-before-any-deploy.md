@@ -4,7 +4,7 @@ Status: accepted, 29 October 2026.
 
 ## Context
 
-A regulated platform has to show where its data lives. It must show who can reach it and which models it may call. A diagram can drift from what runs. Deploying to a real account from a teaching repo costs money. It also needs credentials that must not sit here.
+A regulated platform has to show where its data lives. It must show who can reach it and which models it can call. A diagram can drift from what runs. Deploying to a real account from a teaching repo costs money. It also needs credentials that must not sit here.
 
 ## Decision
 
@@ -14,7 +14,7 @@ A regulated platform has to show where its data lives. It must show who can reac
   `policies/cedar/*.cedar`. It has ECS Fargate for the api and the worker.
 - **Per-tenant keys.** Erasing a tenant means destroying its key. That is how the ledger honours GDPR
   erasure while Object Lock keeps its entries (ADR 0015).
-- **Bedrock for two models.** The task role may call Bedrock for Haiku 5.5 and Sonnet 5.5 only.
+- **Bedrock for two models.** The task role can call Bedrock for Haiku 5.5 and Sonnet 5.5 only.
   `tests/test_deploy.py` reads the synthesized policy to prove it.
 - **cdk-nag fails the synth.** `AwsSolutionsChecks` runs at `app.synth()`. Any finding raises. So
   `make check` cannot pass with one. Every acknowledged finding names its reason in the stack. A

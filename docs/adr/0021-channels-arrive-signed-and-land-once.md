@@ -27,7 +27,7 @@ A signed webhook proves the message came from that channel's backend. The sender
 ## Consequences
 
 - A leaked URL is useless without the secret. A captured request stops working after five minutes.
-- Within the five minutes, a captured request could be sent again. But it lands as a duplicate.
+- Within the five minutes, a captured request can be sent again. But it lands as a duplicate.
 - Rotating a secret is a new SSM value. A rotation workflow is not built.
 - Events for consumers (sentinel, insight agent) are published when those agents arrive. So no queue
   collects messages nobody reads.

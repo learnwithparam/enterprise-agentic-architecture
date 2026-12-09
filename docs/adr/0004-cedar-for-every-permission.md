@@ -4,7 +4,7 @@ Status: accepted, 15 October 2026
 
 ## Context
 
-Some choices are compliance decisions. Who may approve, reject or withdraw content is one. Who may change autonomy or read case detail is another. Which tools an agent may call is a third. Role checks spread through app code cannot be read by Compliance. They also drift apart between endpoints.
+Some choices are compliance decisions. Who can approve, reject or withdraw content is one. Who can change autonomy or read case detail is another. Which tools an agent can call is a third. Role checks spread through app code cannot be read by Compliance. They also drift apart between endpoints.
 
 ## Decision
 
@@ -24,7 +24,7 @@ to the ledger. The app holds no role checks of its own.
 A rule like "nobody approves an AI reply on a pharmacovigilance case" is one `forbid` statement. Agents
 are principals too. So an agent cannot read another country's content. This holds even if the guard had a bug.
 `infra.policy_store` keys the store on a hash of the Cedar files. So an edited policy is the policy in force
-after the next provision. Without that, a policy change would sit on disk. The old one would keep deciding.
+after the next provision. Without that, a policy change sits on disk. The old one keeps deciding.
 
 ## Enforced by
 

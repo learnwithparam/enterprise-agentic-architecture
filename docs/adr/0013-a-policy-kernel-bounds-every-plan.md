@@ -4,7 +4,7 @@ Status: accepted, 29 October 2026.
 
 ## Context
 
-The routing table (`graph.ROUTING`) was safe while a fixed sequence of nodes walked it. Agents that plan their own steps (ADR 0014 onward) can reorder, repeat or skip steps. They can also return facts they were not asked for. If a case was safe only when every agent behaved, one bad plan could draft an answer after an adverse event.
+The routing table (`graph.ROUTING`) was safe while a fixed sequence of nodes walked it. Agents that plan their own steps (ADR 0014 onward) can reorder, repeat or skip steps. They can also return facts they were not asked for. If a case was safe only when every agent behaved, one bad plan can draft an answer after an adverse event.
 
 ## Decision
 

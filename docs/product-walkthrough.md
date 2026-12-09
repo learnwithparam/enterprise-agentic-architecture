@@ -33,7 +33,7 @@ flowchart LR
 
 - **Start the stack:** `make up` starts Floci, the local AWS emulator, and provisions every resource.
 - **Reset state:** `make provision` wipes cases and the ledger and reseeds the world.
-- **Serve the console:** `make serve`, then open `http://localhost:8765`. The persona menu at the top right switches who you are; every permission follows from that choice.
+- **Serve the console:** `make serve`, then open `http://localhost:8765`. The persona menu at the top right switches who you are. Every permission follows from that choice.
 - **Refresh the captures:** `make walkthrough`. It needs `cwebp` and port 8765 free. It reprovisions, runs every inbox inquiry in replay, captures every screen below as `<screen>-desktop.webp` in `docs/product-walkthrough-shots/` and runs the test that keeps this page and the shots in step. `WALKTHROUGH_SCREENS=proof,kill-switch make walkthrough` recaptures only those.
 
 Nothing in this walkthrough calls the model. Replay runs the recorded agent calls through the same guards. So a demo costs nothing and gives the same result every time.
@@ -50,7 +50,7 @@ Nothing in this walkthrough calls the model. Replay runs the recorded agent call
 
 ### Architecture
 
-**Go to** `/`. **Show** the headline "Every reply traced to approved content, or no reply at all." and the seven graph nodes. Three are outlined in purple and marked "Uses the model"; four are "Plain code".
+**Go to** `/`. **Show** the headline "Every reply traced to approved content, or no reply at all." and the seven graph nodes. Three are outlined in purple and marked "Uses the model". Four are "Plain code".
 
 **Say:** "Seven steps run in order. Only three touch the model, and none of those three can choose where a case goes or write a word the doctor reads."
 
@@ -166,7 +166,7 @@ Nothing in this walkthrough calls the model. Replay runs the recorded agent call
 
 ### Approve a planned email
 
-**Go to** `/hcp?id=hcp-kaya`. Under **Outreach coordinator**, each email the agent proposes has an **Approve and send** button. **Press** it as a person who may approve for that country and the email goes out. For anyone else the console says plainly that they may not, and if a rule now holds the touch it says why it was not sent.
+**Go to** `/hcp?id=hcp-kaya`. Under **Outreach coordinator**, each email the agent proposes has an **Approve and send** button. **Press** it as a person who can approve for that country and the email goes out. For anyone else the console says plainly that they cannot, and if a rule now holds the touch it says why it was not sent.
 
 **Say:** "The agent proposes, a person sends, and the rules run again at the moment of sending."
 
@@ -181,7 +181,7 @@ Nothing in this walkthrough calls the model. Replay runs the recorded agent call
 ### A reviewer from the wrong country
 
 **Switch persona** to Dr. Marcus Hale, US reviewer. **Go to** `/case?id=inq-112`, a Japanese draft, and press
-**Approve and send**. **Show** the toast "Dr. Marcus Hale may not ApproveReply on inq-112. Verified Permissions: DENY".
+**Approve and send**. **Show** the toast "Dr. Marcus Hale cannot ApproveReply on inq-112. Verified Permissions: DENY".
 
 **Say:** "Reviewers approve only in their own country. The refusal is on the ledger too."
 
@@ -201,7 +201,7 @@ Nothing in this walkthrough calls the model. Replay runs the recorded agent call
 
 **Go to** `/releases`. **Show** one column per release with the gate result, each metric beside the last release, and below it how live cases behaved under each release.
 
-**Say:** "A release pins prompts, router, retrieval and policy. Safety numbers are absolute; quality and cost are compared with the baseline, so you can see whether each release improved."
+**Say:** "A release pins prompts, router, retrieval and policy. Safety numbers are absolute. Quality and cost are compared with the baseline, so you can see whether each release improved."
 
 ![Releases](./product-walkthrough-shots/releases-desktop.webp)
 
@@ -233,7 +233,7 @@ Nothing in this walkthrough calls the model. Replay runs the recorded agent call
 
 **Go to** Automatic replies per country. **Show** the US and Germany switched on with their cleared topics, and Japan with none.
 
-**Say:** "One switch per country. Turn Germany off and every new reply there goes to a reviewer; nothing else changes."
+**Say:** "One switch per country. Turn Germany off and every new reply there goes to a reviewer. Nothing else changes."
 
 ![Kill switch](./product-walkthrough-shots/kill-switch-desktop.webp)
 

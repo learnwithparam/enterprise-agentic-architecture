@@ -79,7 +79,7 @@ Expect: 3 passed
 ### Step 5: Break it and watch the test fail
 
 In `src/hcpagents/mcp_server.py`, in `pinned`, change the `if pins.get(...) == description_hash(tool):` line
-to `if True:`. Step 3 fails: the changed description would be served. Put it back.
+to `if True:`. Step 3 fails if the changed description is served. Put it back.
 
 **Expect:** Step 3 fails: the changed description would be served.
 

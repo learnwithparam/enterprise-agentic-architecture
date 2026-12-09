@@ -4,7 +4,7 @@ Status: accepted, 29 October 2026.
 
 ## Context
 
-Two models are allowed (ADR 0007). A constant in the code should not decide which one answers a call. The caller should not guess it either. Screening, classifying and selecting block ids are high-volume and narrow. Planning, settling disputes between agents and writing insight digests weigh options. A bad answer needs a second try on a stronger model. A second failure must not turn into a guess.
+Two models are allowed (ADR 0007). A constant in the code must not decide which one answers a call. The caller must not guess it either. Screening, classifying and selecting block ids are high-volume and narrow. Planning, settling disputes between agents and writing insight digests weigh options. A bad answer needs a second try on a stronger model. A second failure must not turn into a guess.
 
 ## Decision
 

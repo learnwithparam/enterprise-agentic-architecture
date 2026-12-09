@@ -7,7 +7,7 @@
 **Before:** each team sends on its own schedule, or one agent asks another in free text and nobody can
 replay the conversation.
 
-**After:** proposals are rows. Two may fall within three days of each other. Then the supervisor applies one
+**After:** proposals are rows. Two can fall within three days of each other. Then the supervisor applies one
 rule: a touch that answers the doctor's own need beats a promotional one, then the earlier date wins. The
 loser is held, not deleted, and keeps the id of the proposal it yielded to. No model is asked.
 
@@ -82,7 +82,7 @@ Expect: 4 passed
 ### Step 5: Break it and watch the test fail
 
 In `src/hcpagents/supervisor.py`, change `bool(p.get("promotional"))` to `False` in `_rank`. The first
-test fails: a campaign planned earlier would now silence a doctor's own question. Put it back.
+test fails if a campaign planned earlier now silences a doctor's own question. Put it back.
 
 **Expect:** The first test fails: a campaign planned earlier would now silence a doctor's own question.
 
@@ -104,7 +104,7 @@ promotion outright, and every held touch carries its rule and source interaction
 
 **Question:** Why is this a rule and not a model choice?
 
-**Answer:** Compliance can read a rule and a test can walk it. A model may decide differently next time.
+**Answer:** Compliance can read a rule and a test can walk it. A model can decide differently next time.
 
 ### Try next
 
