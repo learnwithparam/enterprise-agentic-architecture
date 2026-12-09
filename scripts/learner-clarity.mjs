@@ -216,9 +216,8 @@ export function pageProblems(text) {
 }
 
 // ---- The easy-English ledger -------------------------------------------------------------------------
-// The judge (easy-english-judge.mjs) is paid, so the gate cannot call it. Instead the judge writes every
-// sentence it called easy into a ledger, and the gate fails any sentence that is not in it. An edited
-// sentence has a new hash, so it must be judged again before the gate passes. The gate stays offline.
+// The paid judge (easy-english-judge.mjs) logs each easy sentence here; the gate fails any sentence
+// not logged. An edit changes the hash, so the judge must see it again. The gate stays offline.
 
 export const LEDGER_FILE = ".easy-english.json";
 const LABELS = /^(Fix if stuck|The problem|Your goal|Question|Answer|Next|Results|Expect|Shows|Why)\s*:\s*/;
