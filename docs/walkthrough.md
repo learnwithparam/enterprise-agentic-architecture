@@ -7,6 +7,8 @@ description: Start here. The problem a medical information team has, what the pl
 
 ## 1. Hook & Goal
 
+**The app:** A medical information platform for a drugs company. Doctors ask it questions, and AI agents answer from approved content.
+
 **The problem:** A doctor asks a drugs company a question. Can this medicine be used in pregnancy? What is the dose for a child? Is it safe with another drug? Three things can go wrong, and each one is a regulatory event.
 
 - **A wrong or invented answer.** A sentence nobody approved reaches a doctor.

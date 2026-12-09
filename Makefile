@@ -46,6 +46,7 @@ check: up      ## the gate: web build, tests, evals, mutants, prose, learner pag
 	uv run python scripts/check_readable.py
 	uv run python scripts/check_docs_plain.py
 	node scripts/check-learner-pages.mjs
+	node scripts/app-hook.mjs docs/walkthrough.md
 	cd web && npx playwright-core install --only-shell --no-remove chromium > /dev/null
 	node web/scripts/check-mermaid.mjs
 	node web/scripts/check-csp.mjs
